@@ -391,7 +391,7 @@
   },
   {
     "id": "M3-01",
-    "col": "review",
+    "col": "done",
     "title": "M3-01: Admin Creates Restaurants + Menus",
     "desc": "Admin can create a restaurant and its full menu through the admin panel. This is how we onboard the first 10-20 restaurants before the owner portal exists.",
     "priority": "P0",
@@ -419,7 +419,7 @@
       },
       {
         "t": "POST /api/admin/restaurants/{uuid}/categories \u2014 ADMIN assigns categories",
-        "d": false
+        "d": true
       },
       {
         "t": "Admin Dashboard > Restaurants tab: \"Add Restaurant\" button opens creation form",
@@ -529,7 +529,7 @@
   },
   {
     "id": "M3-04",
-    "col": "review",
+    "col": "done",
     "title": "M3-04: Owner Portal \u2014 Backend",
     "desc": "Self-serve portal. Owners without invite create new restaurant (PENDING). Owners via invite manage pre-created restaurant.",
     "priority": "P1",
@@ -549,7 +549,7 @@
       },
       {
         "t": "PUT /api/restaurant/{uuid} \u2014 owner edits own restaurant only",
-        "d": false
+        "d": true
       },
       {
         "t": "POST /api/restaurant/{uuid}/item \u2014 add menu item",
@@ -935,157 +935,473 @@
     "id": "f01",
     "col": "backlog",
     "title": "Driver Role + Delivery Assignment",
-    "desc": "Partner with 3rd-party fleet first (Dunzo/Shadowfax). Build driver logistics only after proving model.",
-    "priority": "P2",
+    "desc": "Driver role, driver assignment to orders, delivery status tracking. NOTE: per launch strategy, deferred to 3rd-party fleet initially.",
+    "priority": "P3",
     "platform": "Both",
     "milestone": "Future",
-    "owner": "",
-    "estimate": "3 days",
+    "owner": "Dev 1 + Dev 2",
+    "estimate": "10 hrs",
     "blocked": "M5-01, M1-03",
-    "ac": []
+    "ac": [
+      {
+        "t": "DRIVER role in RBAC; admin can assign role to users",
+        "d": false
+      },
+      {
+        "t": "Driver sees available orders for pickup in driver portal",
+        "d": false
+      },
+      {
+        "t": "Driver accepts/claims an order; order status moves to PICKED_UP",
+        "d": false
+      },
+      {
+        "t": "Real-time delivery status updates (picked up, en route, delivered)",
+        "d": false
+      },
+      {
+        "t": "Customer sees driver assignment + live status on order tracking page",
+        "d": false
+      },
+      {
+        "t": "Driver earnings/history page",
+        "d": false
+      }
+    ]
   },
   {
     "id": "f02",
     "col": "backlog",
     "title": "Forgot Password / Reset Email",
-    "desc": "Password reset flow via email. Needs email service (SendGrid or SES).",
-    "priority": "P2",
+    "desc": "Logged-out user enters email to receive a password-reset link; link opens a form to set a new password. Token single-use, 1-hour expiry. Rate-limited.",
+    "priority": "P1",
     "platform": "Both",
-    "milestone": "Future",
-    "owner": "",
-    "estimate": "",
+    "milestone": "M6",
+    "owner": "Dev 1 + Dev 2",
+    "estimate": "4 hrs",
     "blocked": "",
-    "ac": []
+    "ac": [
+      {
+        "t": "POST /auth/forgot-password accepts email, sends reset link; always returns 200 (no user-enum leak)",
+        "d": false
+      },
+      {
+        "t": "POST /auth/reset-password accepts token + new password; resets password, invalidates token",
+        "d": false
+      },
+      {
+        "t": "Token stored hashed in DB, expires in 1 hour, single-use",
+        "d": false
+      },
+      {
+        "t": "Rate limit: max 3 reset requests per email per hour",
+        "d": false
+      },
+      {
+        "t": "Frontend: Forgot password link on login page opens email form",
+        "d": false
+      },
+      {
+        "t": "Frontend: /reset-password/{token} page with new-password + confirm fields",
+        "d": false
+      },
+      {
+        "t": "Expired/used/invalid token shows clear error with Request new link button",
+        "d": false
+      }
+    ]
   },
   {
     "id": "f03",
     "col": "backlog",
     "title": "Facebook / Apple OAuth2",
-    "desc": "Consumer SSO providers \u2014 higher priority than GitHub for food app.",
-    "priority": "P2",
+    "desc": "Add Facebook and Apple OAuth2 as additional social login options. Account linking when email matches existing account.",
+    "priority": "P3",
     "platform": "Both",
     "milestone": "Future",
-    "owner": "",
-    "estimate": "",
+    "owner": "Dev 1 + Dev 2",
+    "estimate": "6 hrs",
     "blocked": "",
-    "ac": []
+    "ac": [
+      {
+        "t": "Facebook OAuth2 login: redirect flow, token exchange, user creation/linking",
+        "d": false
+      },
+      {
+        "t": "Apple Sign-In: redirect flow, identity token verification, user creation/linking",
+        "d": false
+      },
+      {
+        "t": "Account linking: if email already exists under Google/email, link (no duplicate user)",
+        "d": false
+      },
+      {
+        "t": "Backend: provider-agnostic OAuth handling (strategy pattern or provider enum)",
+        "d": false
+      },
+      {
+        "t": "Frontend: Facebook + Apple buttons on login/register page matching Google button style",
+        "d": false
+      },
+      {
+        "t": "User profile shows linked auth providers",
+        "d": false
+      }
+    ]
   },
   {
     "id": "f04",
     "col": "backlog",
     "title": "Item Image Upload",
-    "desc": "Restaurant owners upload menu item photos. Needs file storage (S3 or local).",
-    "priority": "P2",
+    "desc": "Restaurant owners upload images for menu items. Images stored in configurable backend (local/S3). Thumbnails generated for listing cards.",
+    "priority": "P1",
     "platform": "Both",
-    "milestone": "Future",
-    "owner": "",
-    "estimate": "",
+    "milestone": "M6",
+    "owner": "Dev 1 + Dev 2",
+    "estimate": "5 hrs",
     "blocked": "",
-    "ac": []
+    "ac": [
+      {
+        "t": "POST /owner/menu-items/{id}/image multipart upload, max 5 MB, JPEG/PNG/WebP only",
+        "d": false
+      },
+      {
+        "t": "Backend generates thumbnail (200x200) + stores original; returns image URL",
+        "d": false
+      },
+      {
+        "t": "Image storage abstraction: local disk default, S3 adapter ready",
+        "d": false
+      },
+      {
+        "t": "GET /images/{id} public endpoint serves images with cache headers",
+        "d": false
+      },
+      {
+        "t": "Frontend: image upload widget in owner menu-item form with preview",
+        "d": false
+      },
+      {
+        "t": "Customer browse page: item card shows thumbnail; placeholder when no image",
+        "d": false
+      },
+      {
+        "t": "DELETE /owner/menu-items/{id}/image removes image, reverts to placeholder",
+        "d": false
+      }
+    ]
   },
   {
     "id": "f05",
     "col": "backlog",
     "title": "Restaurant Hours / Availability",
-    "desc": "Opening hours, closed days. Backend schema + frontend display.",
-    "priority": "P2",
+    "desc": "Restaurant owners set daily operating hours. Platform shows open/closed status. Orders blocked when closed.",
+    "priority": "P1",
     "platform": "Both",
-    "milestone": "Future",
-    "owner": "",
-    "estimate": "",
+    "milestone": "M6",
+    "owner": "Dev 1 + Dev 2",
+    "estimate": "4 hrs",
     "blocked": "",
-    "ac": []
+    "ac": [
+      {
+        "t": "DB: restaurant_hours table (restaurant_id, day_of_week, open_time, close_time, is_closed)",
+        "d": false
+      },
+      {
+        "t": "PUT /owner/restaurants/{uuid}/hours sets weekly schedule (7 day entries)",
+        "d": false
+      },
+      {
+        "t": "GET /restaurants/{uuid}/hours public, returns schedule + current open/closed status",
+        "d": false
+      },
+      {
+        "t": "Order placement blocked with clear message when restaurant is currently closed",
+        "d": false
+      },
+      {
+        "t": "Frontend: owner portal hours editor with 7-day grid, open/close times, closed toggle",
+        "d": false
+      },
+      {
+        "t": "Frontend: restaurant card + detail page shows open/closed badge",
+        "d": false
+      },
+      {
+        "t": "Browse page: filter to show only currently-open restaurants",
+        "d": false
+      }
+    ]
   },
   {
     "id": "f06",
     "col": "backlog",
     "title": "Search by Cuisine Type",
-    "desc": "Filter restaurants by cuisine (Italian, Chinese, etc). Backend filter + frontend UI.",
+    "desc": "Restaurants tagged with cuisine categories. Customers filter/browse by cuisine. Admin assigns categories.",
     "priority": "P2",
-    "platform": "Web",
-    "milestone": "Future",
-    "owner": "",
-    "estimate": "",
-    "blocked": "",
-    "ac": []
+    "platform": "Both",
+    "milestone": "M6",
+    "owner": "Dev 1 + Dev 2",
+    "estimate": "3 hrs",
+    "blocked": "BUG-006",
+    "ac": [
+      {
+        "t": "DB: cuisine_categories table + restaurant_categories join table",
+        "d": false
+      },
+      {
+        "t": "Admin assigns 1+ categories to restaurant (depends on BUG-006 fix)",
+        "d": false
+      },
+      {
+        "t": "GET /restaurants?cuisine={slug} filters restaurants by one or more cuisine types",
+        "d": false
+      },
+      {
+        "t": "Seed data: 10+ cuisine types (Indian, Chinese, Italian, Mexican, Thai, Japanese, American, etc.)",
+        "d": false
+      },
+      {
+        "t": "Frontend: cuisine filter chips on browse page, multi-select",
+        "d": false
+      },
+      {
+        "t": "Frontend: restaurant card shows cuisine tag(s)",
+        "d": false
+      }
+    ]
   },
   {
     "id": "f07",
     "col": "backlog",
     "title": "Multi-Language (i18n)",
-    "desc": "Internationalization with react-intl. Start with English + Hindi.",
-    "priority": "P2",
-    "platform": "Web",
+    "desc": "Internationalization framework for the frontend. English default, one additional language to prove the pipeline.",
+    "priority": "P3",
+    "platform": "Frontend",
     "milestone": "Future",
-    "owner": "",
-    "estimate": "",
+    "owner": "Dev 2",
+    "estimate": "5 hrs",
     "blocked": "",
-    "ac": []
+    "ac": [
+      {
+        "t": "react-i18next integrated; all user-facing strings extracted to locale files",
+        "d": false
+      },
+      {
+        "t": "Language switcher in header; selection persisted in localStorage",
+        "d": false
+      },
+      {
+        "t": "English (en) + one additional language fully translated",
+        "d": false
+      },
+      {
+        "t": "Date, currency, and number formats respect locale",
+        "d": false
+      },
+      {
+        "t": "RTL layout hooks present (not full RTL language yet)",
+        "d": false
+      }
+    ]
   },
   {
     "id": "f08",
     "col": "backlog",
     "title": "Payment Gateway",
-    "desc": "Stripe or Razorpay integration. Replace mock payment.",
+    "desc": "Integrate Stripe (or Razorpay) for card payments at checkout. Tokenized entry, payment confirmation, refund capability.",
     "priority": "P1",
     "platform": "Both",
-    "milestone": "Future",
-    "owner": "",
-    "estimate": "",
+    "milestone": "M7",
+    "owner": "Dev 1 + Dev 2",
+    "estimate": "8 hrs",
     "blocked": "",
-    "ac": []
+    "ac": [
+      {
+        "t": "Stripe (or Razorpay) SDK integrated in backend; API keys via env vars",
+        "d": false
+      },
+      {
+        "t": "POST /orders extended to create payment intent; returns client secret",
+        "d": false
+      },
+      {
+        "t": "Frontend: Stripe Elements card form at checkout, tokenized (no raw card numbers to backend)",
+        "d": false
+      },
+      {
+        "t": "Payment confirmed before order moves to CONFIRMED status",
+        "d": false
+      },
+      {
+        "t": "POST /admin/orders/{id}/refund admin-initiated refund via gateway",
+        "d": false
+      },
+      {
+        "t": "Webhook endpoint for async payment events (success, failure, refund)",
+        "d": false
+      },
+      {
+        "t": "Order detail shows payment status (pending, paid, refunded)",
+        "d": false
+      },
+      {
+        "t": "Test/sandbox mode works with Stripe test cards",
+        "d": false
+      }
+    ]
   },
   {
     "id": "f09",
     "col": "backlog",
     "title": "Restaurant Owner Analytics",
-    "desc": "Revenue charts, popular items, order trends for restaurant owners.",
+    "desc": "Owner dashboard with order volume, revenue, popular items, and trend charts.",
     "priority": "P2",
-    "platform": "Web",
-    "milestone": "Future",
-    "owner": "",
-    "estimate": "",
+    "platform": "Both",
+    "milestone": "M7",
+    "owner": "Dev 1 + Dev 2",
+    "estimate": "5 hrs",
     "blocked": "",
-    "ac": []
+    "ac": [
+      {
+        "t": "GET /owner/analytics/summary today/week/month order count, revenue, avg order value",
+        "d": false
+      },
+      {
+        "t": "GET /owner/analytics/popular-items top 10 items by order count",
+        "d": false
+      },
+      {
+        "t": "GET /owner/analytics/trends daily order count + revenue for last 30 days",
+        "d": false
+      },
+      {
+        "t": "Frontend: owner analytics page with stat cards + line chart + item ranking table",
+        "d": false
+      },
+      {
+        "t": "Date range picker (last 7d / 30d / custom)",
+        "d": false
+      },
+      {
+        "t": "Data scoped to owners restaurants only, no cross-restaurant leaks",
+        "d": false
+      }
+    ]
   },
   {
     "id": "f10",
     "col": "backlog",
     "title": "Delivery Fee Calculation",
-    "desc": "Distance-based delivery pricing. Needs geocoding or zone-based logic.",
+    "desc": "Distance-based delivery fee added to orders. Admin-configurable rates. Free delivery above threshold.",
     "priority": "P2",
-    "platform": "Backend",
-    "milestone": "Future",
-    "owner": "",
-    "estimate": "",
-    "blocked": "",
-    "ac": []
+    "platform": "Both",
+    "milestone": "M7",
+    "owner": "Dev 1 + Dev 2",
+    "estimate": "4 hrs",
+    "blocked": "f08",
+    "ac": [
+      {
+        "t": "Admin config: base fee, per-km rate, free-delivery threshold, min order amount",
+        "d": false
+      },
+      {
+        "t": "GET /delivery-fee?restaurant={uuid}&address={encoded} returns calculated fee",
+        "d": false
+      },
+      {
+        "t": "Order total includes delivery fee; fee shown as separate line at checkout",
+        "d": false
+      },
+      {
+        "t": "Free delivery badge on restaurant card when order exceeds threshold",
+        "d": false
+      },
+      {
+        "t": "Minimum order amount enforced with clear message",
+        "d": false
+      },
+      {
+        "t": "Delivery fee stored on order record for historical accuracy",
+        "d": false
+      }
+    ]
   },
   {
     "id": "f11",
     "col": "backlog",
     "title": "Promo / Marketing Campaigns",
-    "desc": "Push notifications + in-app banners for promotions.",
+    "desc": "Admin creates promo codes with percentage/flat discounts, usage limits, and validity periods. Customers apply at checkout.",
     "priority": "P2",
     "platform": "Both",
-    "milestone": "Future",
-    "owner": "",
-    "estimate": "",
-    "blocked": "",
-    "ac": []
+    "milestone": "M7",
+    "owner": "Dev 1 + Dev 2",
+    "estimate": "5 hrs",
+    "blocked": "f08",
+    "ac": [
+      {
+        "t": "Admin CRUD for promo codes: code, type (percent/flat), value, min order, max uses, start/end date",
+        "d": false
+      },
+      {
+        "t": "POST /orders/apply-promo validates code, returns discount amount or error",
+        "d": false
+      },
+      {
+        "t": "Discount applied to order total; promo_code stored on order record",
+        "d": false
+      },
+      {
+        "t": "Usage count tracked; code auto-disables at max uses or expiry",
+        "d": false
+      },
+      {
+        "t": "Frontend: promo code input at checkout with apply button + discount preview",
+        "d": false
+      },
+      {
+        "t": "Admin promo list page with usage stats",
+        "d": false
+      }
+    ]
   },
   {
     "id": "f12",
     "col": "backlog",
     "title": "Spring Security Migration",
-    "desc": "Replace hand-rolled auth with Spring Security if manual checks become painful.",
+    "desc": "Migrate from custom JWT filter to Spring Security filter chain. Method-level @PreAuthorize annotations. CSRF + session hardening.",
     "priority": "P2",
     "platform": "Backend",
     "milestone": "Future",
-    "owner": "",
-    "estimate": "",
+    "owner": "Dev 1",
+    "estimate": "6 hrs",
     "blocked": "",
-    "ac": []
+    "ac": [
+      {
+        "t": "SecurityFilterChain bean replaces custom JwtAuthFilter registration",
+        "d": false
+      },
+      {
+        "t": "@PreAuthorize(hasRole) on all protected controller methods",
+        "d": false
+      },
+      {
+        "t": "CORS config moved into Spring Security (remove manual CorsFilter if present)",
+        "d": false
+      },
+      {
+        "t": "CSRF disabled for API (stateless JWT) with explicit rationale",
+        "d": false
+      },
+      {
+        "t": "All existing role-guard behavior preserved, no authorization regressions",
+        "d": false
+      },
+      {
+        "t": "Existing tests pass; add Spring Security integration test for each role",
+        "d": false
+      }
+    ]
   },
   {
     "id": "BUG-004",
@@ -1115,7 +1431,7 @@
   },
   {
     "id": "BUG-006",
-    "col": "backlog",
+    "col": "done",
     "title": "BUG-006: Admin assign categories endpoint missing (404)",
     "desc": "POST /api/admin/restaurants/{uuid}/categories returns 404. M3-01 AC requires admin to assign categories to a restaurant. No controller method or route exists for this endpoint.",
     "priority": "P0",
@@ -1128,7 +1444,7 @@
   },
   {
     "id": "BUG-007",
-    "col": "backlog",
+    "col": "done",
     "title": "BUG-007: Owner edit restaurant endpoint missing (PUT /restaurant/{uuid})",
     "desc": "PUT /api/restaurant/{uuid} returns 400 (no matching route). M3-04 requires owner to edit own restaurant details (name, avg_price, etc). RestaurantOwnerController only has item CRUD, no restaurant edit method.",
     "priority": "P0",
@@ -1141,7 +1457,7 @@
   },
   {
     "id": "BUG-008",
-    "col": "backlog",
+    "col": "done",
     "title": "BUG-008: Owner incoming orders endpoint missing",
     "desc": "No endpoint exists for restaurant owners to list incoming orders for their restaurant(s). M3-05 AC requires 'Incoming orders list for their restaurant(s)' in the owner portal. RestaurantOwnerController and OrderController have no owner-scoped order listing.",
     "priority": "P0",
@@ -1154,7 +1470,7 @@
   },
   {
     "id": "BUG-009",
-    "col": "backlog",
+    "col": "progress",
     "title": "BUG-009: Owner portal missing edit restaurant details UI",
     "desc": "M3-05 AC 'Edit restaurant details' \u2014 owner portal has no form to edit restaurant name, photo URL, avg price, or address. Also missing: incoming orders list UI. Blocked by BUG-007 and BUG-008 (backend endpoints needed first).",
     "priority": "P0",
@@ -1164,5 +1480,153 @@
     "estimate": "3 hr",
     "blocked": "BUG-007,BUG-008",
     "ac": []
+  },
+  {
+    "id": "f13",
+    "col": "backlog",
+    "title": "Customer Order History",
+    "desc": "Customers see past orders with status, items, and totals. Re-order button for repeat purchases.",
+    "priority": "P1",
+    "platform": "Both",
+    "milestone": "M6",
+    "owner": "Dev 1 + Dev 2",
+    "estimate": "3 hrs",
+    "blocked": "",
+    "ac": [
+      {
+        "t": "GET /customer/orders returns paginated order history (newest first)",
+        "d": false
+      },
+      {
+        "t": "Each order shows: restaurant, items, total, status, timestamp",
+        "d": false
+      },
+      {
+        "t": "Frontend: My Orders page linked from user menu",
+        "d": false
+      },
+      {
+        "t": "Re-order button adds same items to cart (skip unavailable items with warning)",
+        "d": false
+      },
+      {
+        "t": "Order detail view with full item breakdown",
+        "d": false
+      }
+    ]
+  },
+  {
+    "id": "f14",
+    "col": "backlog",
+    "title": "Restaurant Self-Registration",
+    "desc": "Restaurant owners apply via /for-restaurants form. Admin reviews and approves. Replaces manual invite-link onboarding for self-serve phase.",
+    "priority": "P2",
+    "platform": "Both",
+    "milestone": "M6",
+    "owner": "Dev 1 + Dev 2",
+    "estimate": "5 hrs",
+    "blocked": "",
+    "ac": [
+      {
+        "t": "POST /restaurants/apply public endpoint: owner submits restaurant name, cuisine, address, phone, owner email",
+        "d": false
+      },
+      {
+        "t": "Application stored with PENDING_REVIEW status",
+        "d": false
+      },
+      {
+        "t": "Admin dashboard: list pending applications, approve or reject with optional note",
+        "d": false
+      },
+      {
+        "t": "On approve: restaurant created, invite link auto-sent to owner email",
+        "d": false
+      },
+      {
+        "t": "On reject: owner notified with reason",
+        "d": false
+      },
+      {
+        "t": "Frontend: /for-restaurants page updated with Apply Now form",
+        "d": false
+      },
+      {
+        "t": "Rate limit: max 3 applications per email per day",
+        "d": false
+      }
+    ]
+  },
+  {
+    "id": "M6-QA",
+    "col": "backlog",
+    "title": "M6-QA: QA \u2014 Milestone 6 E2E",
+    "desc": "End-to-end validation of all M6 features: password reset, image upload, restaurant hours, cuisine search, order history, self-registration.",
+    "priority": "P1",
+    "platform": "Both",
+    "milestone": "M6",
+    "owner": "QA",
+    "estimate": "4 hrs",
+    "blocked": "f02,f04,f05,f06,f13,f14",
+    "ac": [
+      {
+        "t": "Password reset flow: request, email link, reset, login with new password",
+        "d": false
+      },
+      {
+        "t": "Image upload: upload, thumbnail shown, delete, placeholder restored",
+        "d": false
+      },
+      {
+        "t": "Restaurant hours: set hours, verify open/closed badge, order blocked when closed",
+        "d": false
+      },
+      {
+        "t": "Cuisine search: assign categories, filter works, multi-select",
+        "d": false
+      },
+      {
+        "t": "Order history: past orders listed, re-order works",
+        "d": false
+      },
+      {
+        "t": "Self-registration: apply, admin approves, owner claims restaurant",
+        "d": false
+      }
+    ]
+  },
+  {
+    "id": "M7-QA",
+    "col": "backlog",
+    "title": "M7-QA: QA \u2014 Milestone 7 E2E",
+    "desc": "End-to-end validation of all M7 features: payment gateway, delivery fee, promos, owner analytics.",
+    "priority": "P1",
+    "platform": "Both",
+    "milestone": "M7",
+    "owner": "QA",
+    "estimate": "5 hrs",
+    "blocked": "f08,f09,f10,f11",
+    "ac": [
+      {
+        "t": "Payment: checkout with test card, payment confirmed, order status correct",
+        "d": false
+      },
+      {
+        "t": "Refund: admin refunds order, refund reflected in gateway + UI",
+        "d": false
+      },
+      {
+        "t": "Delivery fee: calculated correctly by distance, free delivery threshold works",
+        "d": false
+      },
+      {
+        "t": "Promo codes: create, apply at checkout, usage limits enforced, expired code rejected",
+        "d": false
+      },
+      {
+        "t": "Owner analytics: data matches orders, scoped to owner only, charts render",
+        "d": false
+      }
+    ]
   }
 ]
