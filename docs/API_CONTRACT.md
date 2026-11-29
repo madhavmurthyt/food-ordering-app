@@ -801,6 +801,107 @@ Returns 403 if the restaurant's `owner_id` doesn't match the authenticated user.
 
 ---
 
+### 27. Admin — Assign Categories to Restaurant (BUG-006)
+
+**Endpoint:** `POST /admin/restaurants/{uuid}/categories`
+**Auth:** Bearer (ADMIN role required)
+
+**Request:**
+```json
+{
+  "category_uuids": ["cat-uuid-1", "cat-uuid-2"]
+}
+```
+
+**Response (200 OK):**
+```json
+{
+  "id": "restaurant-uuid",
+  "restaurant_name": "Pizza Palace",
+  "categories_assigned": ["Italian", "Fast Food"],
+  "categories_not_found": ["bad-uuid"],
+  "message": "2 CATEGORIES ASSIGNED SUCCESSFULLY"
+}
+```
+
+**Errors:**
+| Status | Code | Message |
+|--------|------|---------|
+| 400 | CAT-001 | At least one category UUID is required |
+| 404 | RNF-001 | Restaurant not found |
+
+---
+
+### 28. Owner — Edit Restaurant (BUG-007)
+
+**Endpoint:** `PUT /restaurant/{uuid}`
+**Auth:** Bearer (RESTAURANT_OWNER, own restaurant only)
+
+**Request:**
+```json
+{
+  "restaurant_name": "Updated Name",
+  "photo_url": "https://...",
+  "average_price_for_two": 500
+}
+```
+
+All fields optional — only provided fields are updated.
+
+**Response (200 OK):**
+```json
+{
+  "id": "uuid",
+  "restaurant_name": "Updated Name",
+  "photo_url": "https://...",
+  "average_price_for_two": 500,
+  "status": "PENDING",
+  "message": "RESTAURANT UPDATED SUCCESSFULLY"
+}
+```
+
+**Errors:**
+| Status | Code | Message |
+|--------|------|---------|
+| 403 | AUT-001 | Not authorized (not the owner) |
+| 404 | RNF-001 | Restaurant not found |
+
+---
+
+### 29. Owner — Incoming Orders (BUG-008)
+
+**Endpoint:** `GET /restaurant/{uuid}/orders`
+**Auth:** Bearer (RESTAURANT_OWNER, own restaurant only)
+
+**Response (200 OK):**
+```json
+{
+  "orders": [
+    {
+      "id": "order-uuid",
+      "bill": 450.0,
+      "discount": 0,
+      "date": "2026-11-29T12:00:00",
+      "status": "PLACED",
+      "customer_name": "John Doe",
+      "address": "123, MG Road, Bangalore",
+      "items": [
+        { "item_name": "Pizza", "quantity": 2, "price": 225 }
+      ]
+    }
+  ],
+  "count": 1
+}
+```
+
+**Errors:**
+| Status | Code | Message |
+|--------|------|---------|
+| 403 | AUT-001 | Not authorized (not the owner) |
+| 404 | RNF-001 | Restaurant not found |
+
+---
+
 ## New Endpoints for M5 — Bulk Operations
 
 ---

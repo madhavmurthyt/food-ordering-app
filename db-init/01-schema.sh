@@ -15,4 +15,5 @@ psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-E
     \i $SQL_DIR/V8__restaurant_pending_status.sql
     \i $SQL_DIR/V9__order_status.sql
     \i $SQL_DIR/V10__customer_favorites.sql
+    \i $SQL_DIR/V11__fix_item_types.sql
 EOSQL
