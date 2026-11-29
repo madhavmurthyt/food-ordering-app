@@ -667,7 +667,7 @@
   },
   {
     "id": "M3-07",
-    "col": "review",
+    "col": "done",
     "title": "M3-07: Docker Compose",
     "desc": "docker-compose.yml at root. PostgreSQL 17 (seeded), backend + frontend containers. Fresh clone to running app.",
     "priority": "P1",
@@ -695,7 +695,7 @@
       },
       {
         "t": "docker compose up on fresh clone = app running at localhost:3000",
-        "d": false
+        "d": true
       },
       {
         "t": ".dockerignore files to exclude node_modules, target, .git",
@@ -705,7 +705,7 @@
   },
   {
     "id": "M3-08",
-    "col": "progress",
+    "col": "done",
     "title": "M3-08: QA \u2014 Milestone 3 E2E",
     "desc": "Full E2E: admin creates restaurant + menu, invite link flow, owner self-serve, PENDING approval, Docker.",
     "priority": "P0",
@@ -745,7 +745,7 @@
       },
       {
         "t": "Docker Compose: fresh clone, docker compose up, app running",
-        "d": false
+        "d": true
       }
     ]
   },
