@@ -1753,7 +1753,7 @@
   },
   {
     "id": "M6-01",
-    "col": "review",
+    "col": "done",
     "title": "M6-01: Guest Checkout \u2014 Backend",
     "desc": "Allow order placement without login. New POST /api/order/guest endpoint accepts inline address + contact info. Guest orders stored with guest_name/email/phone instead of customer_id.",
     "priority": "P1",
