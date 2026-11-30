@@ -1628,5 +1628,123 @@
         "d": false
       }
     ]
+  },
+  {
+    "id": "BUG-010",
+    "col": "backlog",
+    "title": "BUG-010: Guest users cannot see restaurants on home page",
+    "desc": "Reported: visiting the home page as a guest (not logged in) shows no restaurants. API returns 62 restaurants without auth (verified via curl). Likely a frontend rendering or state issue when no session token is present. Needs browser-level debugging.",
+    "priority": "P0",
+    "platform": "Frontend",
+    "milestone": "M6",
+    "owner": "Dev 2",
+    "estimate": "2 hrs",
+    "blocked": "",
+    "ac": [
+      {
+        "t": "Guest user (no login) sees restaurant cards on home page",
+        "d": false
+      },
+      {
+        "t": "Guest can click a restaurant card and see menu/details page",
+        "d": false
+      },
+      {
+        "t": "Guest can search restaurants by name",
+        "d": false
+      },
+      {
+        "t": "Guest can filter by category",
+        "d": false
+      },
+      {
+        "t": "Add to cart works for guest; checkout prompts login",
+        "d": false
+      },
+      {
+        "t": "No console errors in guest mode",
+        "d": false
+      }
+    ]
+  },
+  {
+    "id": "BUG-011",
+    "col": "backlog",
+    "title": "BUG-011: Backend — verify public endpoints return data without auth",
+    "desc": "Verify all public-facing endpoints work without Bearer token: GET /restaurant, GET /restaurant/{uuid}, GET /restaurant/name/{name}, GET /category, GET /restaurant/category/{id}. Currently GET /restaurant returns 200 + 62 restaurants (verified). Confirm no regression.",
+    "priority": "P1",
+    "platform": "Backend",
+    "milestone": "M6",
+    "owner": "Dev 1",
+    "estimate": "1 hr",
+    "blocked": "",
+    "ac": [
+      {
+        "t": "GET /api/restaurant returns 200 with restaurants (no auth header)",
+        "d": false
+      },
+      {
+        "t": "GET /api/restaurant/{uuid} returns 200 with detail (no auth)",
+        "d": false
+      },
+      {
+        "t": "GET /api/restaurant/name/{name} returns matches (no auth)",
+        "d": false
+      },
+      {
+        "t": "GET /api/category returns categories (no auth)",
+        "d": false
+      },
+      {
+        "t": "GET /api/restaurant/category/{id} returns filtered list (no auth)",
+        "d": false
+      },
+      {
+        "t": "Add integration test: guest access to public endpoints",
+        "d": false
+      }
+    ]
+  },
+  {
+    "id": "BUG-012",
+    "col": "backlog",
+    "title": "BUG-012: QA — Guest browsing E2E validation",
+    "desc": "Full E2E test of guest experience: open home page without login, verify restaurants render, click through to details, search, filter, add to cart, verify checkout prompts login.",
+    "priority": "P0",
+    "platform": "QA",
+    "milestone": "M6",
+    "owner": "QA",
+    "estimate": "1 hr",
+    "blocked": "BUG-010, BUG-011",
+    "ac": [
+      {
+        "t": "Open http://localhost:3000 in incognito — restaurants visible",
+        "d": false
+      },
+      {
+        "t": "Click restaurant card — details page loads with menu",
+        "d": false
+      },
+      {
+        "t": "Search by name works as guest",
+        "d": false
+      },
+      {
+        "t": "Category filter works as guest",
+        "d": false
+      },
+      {
+        "t": "Add items to cart as guest — works",
+        "d": false
+      },
+      {
+        "t": "Checkout as guest — shows login prompt, not error",
+        "d": false
+      },
+      {
+        "t": "No JS console errors throughout guest flow",
+        "d": false
+      }
+    ]
   }
 ]
