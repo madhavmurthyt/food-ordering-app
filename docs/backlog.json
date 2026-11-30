@@ -1799,7 +1799,7 @@
   },
   {
     "id": "M6-02",
-    "col": "backlog",
+    "col": "review",
     "title": "M6-02: Guest Checkout — Frontend",
     "desc": "Checkout flow works without login. Guests enter address + contact info inline. After order, shown tracking page with order UUID.",
     "priority": "P1",
@@ -1811,35 +1811,35 @@
     "ac": [
       {
         "t": "Details page: checkout button works for guests (no login prompt)",
-        "d": false
+        "d": true
       },
       {
         "t": "Checkout detects guest vs logged-in; guest sees inline address form (not saved addresses tab)",
-        "d": false
+        "d": true
       },
       {
         "t": "Guest address form: flat/building, locality, city, pincode, state dropdown",
-        "d": false
+        "d": true
       },
       {
         "t": "Guest contact form: name, email, phone (email or phone required)",
-        "d": false
+        "d": true
       },
       {
         "t": "Payment step works same as logged-in flow",
-        "d": false
+        "d": true
       },
       {
         "t": "Place order calls POST /api/order/guest with inline data",
-        "d": false
+        "d": true
       },
       {
         "t": "After order: redirect to tracking page with order UUID",
-        "d": false
+        "d": true
       },
       {
         "t": "Logged-in checkout flow unchanged — no regression",
-        "d": false
+        "d": true
       }
     ]
   },
