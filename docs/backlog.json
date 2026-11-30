@@ -1853,7 +1853,7 @@
     "milestone": "M6",
     "owner": "QA",
     "estimate": "2 hrs",
-    "blocked": "M6-02",
+    "blocked": "",
     "ac": [
       {
         "t": "Guest adds items to cart from restaurant details page",
