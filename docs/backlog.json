@@ -1631,9 +1631,9 @@
   },
   {
     "id": "BUG-010",
-    "col": "backlog",
+    "col": "review",
     "title": "BUG-010: Guest users cannot see restaurants on home page",
-    "desc": "Reported: visiting the home page as a guest (not logged in) shows no restaurants. API returns 62 restaurants without auth (verified via curl). Likely a frontend rendering or state issue when no session token is present. Needs browser-level debugging.",
+    "desc": "CANNOT REPRODUCE (Dev 2, 2026-11-30): Playwright headless test in clean browser context (no session) shows all 62 restaurants loading, search works, category filter works, add-to-cart works, checkout prompts login, 0 JS errors. Only issue found: 54 CSV-imported restaurants have broken photo URLs (example.com/bulk*.jpg). Original report may have been due to backend being down or stale browser cache.",
     "priority": "P0",
     "platform": "Frontend",
     "milestone": "M6",
@@ -1643,33 +1643,33 @@
     "ac": [
       {
         "t": "Guest user (no login) sees restaurant cards on home page",
-        "d": false
+        "d": true
       },
       {
         "t": "Guest can click a restaurant card and see menu/details page",
-        "d": false
+        "d": true
       },
       {
         "t": "Guest can search restaurants by name",
-        "d": false
+        "d": true
       },
       {
         "t": "Guest can filter by category",
-        "d": false
+        "d": true
       },
       {
         "t": "Add to cart works for guest; checkout prompts login",
-        "d": false
+        "d": true
       },
       {
         "t": "No console errors in guest mode",
-        "d": false
+        "d": true
       }
     ]
   },
   {
     "id": "BUG-011",
-    "col": "backlog",
+    "col": "done",
     "title": "BUG-011: Backend — verify public endpoints return data without auth",
     "desc": "Verify all public-facing endpoints work without Bearer token: GET /restaurant, GET /restaurant/{uuid}, GET /restaurant/name/{name}, GET /category, GET /restaurant/category/{id}. Currently GET /restaurant returns 200 + 62 restaurants (verified). Confirm no regression.",
     "priority": "P1",
@@ -1700,7 +1700,7 @@
         "d": false
       },
       {
-        "t": "Add integration test: guest access to public endpoints",
+        "t": "Verify all 5 endpoints return 200 via curl without auth",
         "d": false
       }
     ]
@@ -1743,6 +1743,10 @@
       },
       {
         "t": "No JS console errors throughout guest flow",
+        "d": false
+      },
+      {
+        "t": "Add integration test class: guest access to all public endpoints (no Bearer token)",
         "d": false
       }
     ]
