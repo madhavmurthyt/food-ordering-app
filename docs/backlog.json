@@ -243,7 +243,7 @@
     "milestone": "M1",
     "owner": "Dev 2",
     "estimate": "2 hrs",
-    "blocked": "M1-03",
+    "blocked": "",
     "ac": []
   },
   {
@@ -256,7 +256,7 @@
     "milestone": "M1",
     "owner": "Dev 1",
     "estimate": "6 hrs",
-    "blocked": "M1-03",
+    "blocked": "",
     "ac": []
   },
   {
@@ -269,7 +269,7 @@
     "milestone": "M1",
     "owner": "Dev 2",
     "estimate": "8 hrs",
-    "blocked": "M1-06, M1-05",
+    "blocked": "",
     "ac": []
   },
   {
@@ -282,7 +282,7 @@
     "milestone": "M1",
     "owner": "QA",
     "estimate": "3 hrs",
-    "blocked": "M1-03, M1-06",
+    "blocked": "",
     "ac": []
   },
   {
@@ -295,7 +295,7 @@
     "milestone": "M1",
     "owner": "QA",
     "estimate": "2 hrs",
-    "blocked": "M1-05, M1-07",
+    "blocked": "",
     "ac": []
   },
   {
@@ -334,7 +334,7 @@
     "milestone": "M1",
     "owner": "QA",
     "estimate": "3 hrs",
-    "blocked": "M1-01, M1-02-FE, M1-02-BE, M1-03, M1-04, M1-05, M1-06, M1-07, M1-08, M1-09",
+    "blocked": "",
     "ac": []
   },
   {
@@ -386,7 +386,7 @@
     "milestone": "M2",
     "owner": "QA",
     "estimate": "2 hrs",
-    "blocked": "M2-01, M2-02",
+    "blocked": "",
     "ac": []
   },
   {
@@ -399,26 +399,26 @@
     "milestone": "M3",
     "owner": "Dev 1 + Dev 2",
     "estimate": "6 hrs",
-    "blocked": "M1-06, M1-07",
+    "blocked": "",
     "ac": [
       {
-        "t": "POST /api/admin/restaurants \u2014 ADMIN creates restaurant (name, photo_url, avg_price, address)",
+        "t": "POST /api/admin/restaurants — ADMIN creates restaurant (name, photo_url, avg_price, address)",
         "d": true
       },
       {
-        "t": "POST /api/admin/restaurants/{uuid}/items \u2014 ADMIN adds menu items to any restaurant",
+        "t": "POST /api/admin/restaurants/{uuid}/items — ADMIN adds menu items to any restaurant",
         "d": true
       },
       {
-        "t": "PUT /api/admin/restaurants/{uuid}/items/{itemUuid} \u2014 ADMIN edits any menu item",
+        "t": "PUT /api/admin/restaurants/{uuid}/items/{itemUuid} — ADMIN edits any menu item",
         "d": true
       },
       {
-        "t": "DELETE /api/admin/restaurants/{uuid}/items/{itemUuid} \u2014 ADMIN removes menu item",
+        "t": "DELETE /api/admin/restaurants/{uuid}/items/{itemUuid} — ADMIN removes menu item",
         "d": true
       },
       {
-        "t": "POST /api/admin/restaurants/{uuid}/categories \u2014 ADMIN assigns categories",
+        "t": "POST /api/admin/restaurants/{uuid}/categories — ADMIN assigns categories",
         "d": true
       },
       {
@@ -449,7 +449,7 @@
     "milestone": "M3",
     "owner": "Dev 1 + Dev 2",
     "estimate": "3 hrs",
-    "blocked": "M3-01",
+    "blocked": "",
     "ac": [
       {
         "t": "Restaurant status extended: PENDING | ACTIVE | SUSPENDED",
@@ -491,10 +491,10 @@
     "milestone": "M3",
     "owner": "Dev 1 + Dev 2",
     "estimate": "3 hrs",
-    "blocked": "M3-01",
+    "blocked": "",
     "ac": [
       {
-        "t": "POST /api/admin/restaurants/{uuid}/invite \u2014 generates unique invite token (UUID, 7-day expiry)",
+        "t": "POST /api/admin/restaurants/{uuid}/invite — generates unique invite token (UUID, 7-day expiry)",
         "d": true
       },
       {
@@ -502,11 +502,11 @@
         "d": true
       },
       {
-        "t": "GET /api/invite/{token} \u2014 public, returns restaurant name + invite status",
+        "t": "GET /api/invite/{token} — public, returns restaurant name + invite status",
         "d": true
       },
       {
-        "t": "Frontend: /invite/{token} route \u2014 shows restaurant name + \"Create account to manage\"",
+        "t": "Frontend: /invite/{token} route — shows restaurant name + \"Create account to manage\"",
         "d": true
       },
       {
@@ -530,41 +530,41 @@
   {
     "id": "M3-04",
     "col": "done",
-    "title": "M3-04: Owner Portal \u2014 Backend",
+    "title": "M3-04: Owner Portal — Backend",
     "desc": "Self-serve portal. Owners without invite create new restaurant (PENDING). Owners via invite manage pre-created restaurant.",
     "priority": "P1",
     "platform": "Backend",
     "milestone": "M3",
     "owner": "Dev 1",
     "estimate": "8 hrs",
-    "blocked": "M3-02",
+    "blocked": "",
     "ac": [
       {
         "t": "DB migration: ALTER TABLE restaurant ADD COLUMN owner_id REFERENCES customer(id)",
         "d": true
       },
       {
-        "t": "POST /api/restaurant \u2014 RESTAURANT_OWNER creates restaurant (status=PENDING)",
+        "t": "POST /api/restaurant — RESTAURANT_OWNER creates restaurant (status=PENDING)",
         "d": true
       },
       {
-        "t": "PUT /api/restaurant/{uuid} \u2014 owner edits own restaurant only",
+        "t": "PUT /api/restaurant/{uuid} — owner edits own restaurant only",
         "d": true
       },
       {
-        "t": "POST /api/restaurant/{uuid}/item \u2014 add menu item",
+        "t": "POST /api/restaurant/{uuid}/item — add menu item",
         "d": true
       },
       {
-        "t": "PUT /api/restaurant/{uuid}/item/{itemUuid} \u2014 edit item",
+        "t": "PUT /api/restaurant/{uuid}/item/{itemUuid} — edit item",
         "d": true
       },
       {
-        "t": "DELETE /api/restaurant/{uuid}/item/{itemUuid} \u2014 remove item",
+        "t": "DELETE /api/restaurant/{uuid}/item/{itemUuid} — remove item",
         "d": true
       },
       {
-        "t": "GET /api/restaurant/mine \u2014 list restaurants owned by current user",
+        "t": "GET /api/restaurant/mine — list restaurants owned by current user",
         "d": true
       },
       {
@@ -580,14 +580,14 @@
   {
     "id": "M3-05",
     "col": "done",
-    "title": "M3-05: Owner Portal \u2014 Frontend",
+    "title": "M3-05: Owner Portal — Frontend",
     "desc": "/my-restaurant route with RESTAURANT_OWNER guard. Create/edit restaurant, menu CRUD, orders, status badge.",
     "priority": "P1",
     "platform": "Web",
     "milestone": "M3",
     "owner": "Dev 2",
     "estimate": "8 hrs",
-    "blocked": "M3-04, M1-05",
+    "blocked": "",
     "ac": [
       {
         "t": "/my-restaurant route with RESTAURANT_OWNER role guard",
@@ -633,10 +633,10 @@
     "milestone": "M3",
     "owner": "Dev 2",
     "estimate": "3 hrs",
-    "blocked": "M3-04",
+    "blocked": "",
     "ac": [
       {
-        "t": "/for-restaurants route \u2014 public, no auth required",
+        "t": "/for-restaurants route — public, no auth required",
         "d": true
       },
       {
@@ -675,7 +675,7 @@
     "milestone": "M3",
     "owner": "Dev 1",
     "estimate": "3 hrs",
-    "blocked": "M1-02-FE, M1-02-BE",
+    "blocked": "",
     "ac": [
       {
         "t": "docker-compose.yml at project root",
@@ -706,14 +706,14 @@
   {
     "id": "M3-08",
     "col": "done",
-    "title": "M3-08: QA \u2014 Milestone 3 E2E",
+    "title": "M3-08: QA — Milestone 3 E2E",
     "desc": "Full E2E: admin creates restaurant + menu, invite link flow, owner self-serve, PENDING approval, Docker.",
     "priority": "P0",
     "platform": "QA",
     "milestone": "M3",
     "owner": "QA",
     "estimate": "3 hrs",
-    "blocked": "M3-01, M3-02, M3-03, M3-04, M3-05, M3-06, M3-07",
+    "blocked": "",
     "ac": [
       {
         "t": "Admin creates restaurant + 10 menu items in under 15 minutes",
@@ -770,11 +770,11 @@
         "d": true
       },
       {
-        "t": "GET /api/order/{uuid}/status \u2014 returns current status",
+        "t": "GET /api/order/{uuid}/status — returns current status",
         "d": true
       },
       {
-        "t": "PUT /api/order/{uuid}/status \u2014 ADMIN or RESTAURANT_OWNER can update",
+        "t": "PUT /api/order/{uuid}/status — ADMIN or RESTAURANT_OWNER can update",
         "d": true
       },
       {
@@ -808,15 +808,15 @@
         "d": true
       },
       {
-        "t": "POST /api/customer/favorites/{restaurantUuid} \u2014 add",
+        "t": "POST /api/customer/favorites/{restaurantUuid} — add",
         "d": true
       },
       {
-        "t": "DELETE /api/customer/favorites/{restaurantUuid} \u2014 remove",
+        "t": "DELETE /api/customer/favorites/{restaurantUuid} — remove",
         "d": true
       },
       {
-        "t": "GET /api/customer/favorites \u2014 list",
+        "t": "GET /api/customer/favorites — list",
         "d": true
       },
       {
@@ -839,7 +839,7 @@
     "milestone": "M5",
     "owner": "Dev 2",
     "estimate": "1-2 weeks",
-    "blocked": "M4-01",
+    "blocked": "",
     "ac": [
       {
         "t": "Expo project in food-ordering-app-mobile/ directory",
@@ -910,7 +910,7 @@
     "blocked": "",
     "ac": [
       {
-        "t": "POST /api/admin/restaurants/import \u2014 accepts CSV file (multipart)",
+        "t": "POST /api/admin/restaurants/import — accepts CSV file (multipart)",
         "d": true
       },
       {
@@ -1406,7 +1406,7 @@
   {
     "id": "BUG-004",
     "col": "done",
-    "title": "BUG-004: addMenuItem 500 \u2014 Hibernate flush order",
+    "title": "BUG-004: addMenuItem 500 — Hibernate flush order",
     "desc": "POST /admin/restaurants/{uuid}/items and POST /restaurant/{uuid}/item both return 500. Root cause: AdminService.addMenuItem and RestaurantOwnerService.addMenuItem call itemDao.saveItem(item) (persist) then immediately use item.getId() in a native INSERT into restaurant_item. Hibernate has not flushed yet, so getId() returns null, violating the NOT NULL constraint on restaurant_item.item_id. Fix: add entityManager.flush() after persist, or use entityManager.persist + flush, or switch to a JPQL/managed relationship instead of a native query.",
     "priority": "P0",
     "platform": "Backend",
@@ -1420,7 +1420,7 @@
     "id": "BUG-005",
     "col": "done",
     "title": "BUG-005: ItemEntity.type @Size(max=10) incompatible with enum",
-    "desc": "REOPENED AGAIN: @Enumerated(EnumType.STRING) was added (GET /restaurant now works), but @Size(max=10) remains on the type field. @Size has no validator for enums \u2192 UnexpectedTypeException on any item INSERT (addMenuItem). Fix: remove @Size(max=10) from the type field in ItemEntity.java (the column length is enforced by the DB, not the validator).",
+    "desc": "REOPENED AGAIN: @Enumerated(EnumType.STRING) was added (GET /restaurant now works), but @Size(max=10) remains on the type field. @Size has no validator for enums → UnexpectedTypeException on any item INSERT (addMenuItem). Fix: remove @Size(max=10) from the type field in ItemEntity.java (the column length is enforced by the DB, not the validator).",
     "priority": "P0",
     "platform": "Backend",
     "milestone": "M3",
@@ -1472,7 +1472,7 @@
     "id": "BUG-009",
     "col": "done",
     "title": "BUG-009: Owner portal missing edit restaurant details UI",
-    "desc": "M3-05 AC 'Edit restaurant details' \u2014 owner portal has no form to edit restaurant name, photo URL, avg price, or address. Also missing: incoming orders list UI. Blocked by BUG-007 and BUG-008 (backend endpoints needed first).",
+    "desc": "M3-05 AC 'Edit restaurant details' — owner portal has no form to edit restaurant name, photo URL, avg price, or address. Also missing: incoming orders list UI. Blocked by BUG-007 and BUG-008 (backend endpoints needed first).",
     "priority": "P0",
     "platform": "Frontend",
     "milestone": "M3",
@@ -1560,7 +1560,7 @@
   {
     "id": "M6-QA",
     "col": "backlog",
-    "title": "M6-QA: QA \u2014 Milestone 6 E2E",
+    "title": "M6-QA: QA — Milestone 6 E2E",
     "desc": "End-to-end validation of all M6 features: password reset, image upload, restaurant hours, cuisine search, order history, self-registration.",
     "priority": "P1",
     "platform": "Both",
@@ -1598,7 +1598,7 @@
   {
     "id": "M7-QA",
     "col": "backlog",
-    "title": "M7-QA: QA \u2014 Milestone 7 E2E",
+    "title": "M7-QA: QA — Milestone 7 E2E",
     "desc": "End-to-end validation of all M7 features: payment gateway, delivery fee, promos, owner analytics.",
     "priority": "P1",
     "platform": "Both",
@@ -1670,7 +1670,7 @@
   {
     "id": "BUG-011",
     "col": "done",
-    "title": "BUG-011: Backend \u2014 verify public endpoints return data without auth",
+    "title": "BUG-011: Backend — verify public endpoints return data without auth",
     "desc": "Verify all public-facing endpoints work without Bearer token: GET /restaurant, GET /restaurant/{uuid}, GET /restaurant/name/{name}, GET /category, GET /restaurant/category/{id}. Currently GET /restaurant returns 200 + 62 restaurants (verified). Confirm no regression.",
     "priority": "P1",
     "platform": "Backend",
@@ -1708,7 +1708,7 @@
   {
     "id": "BUG-012",
     "col": "done",
-    "title": "BUG-012: QA \u2014 Guest browsing E2E validation",
+    "title": "BUG-012: QA — Guest browsing E2E validation",
     "desc": "Full E2E test of guest experience: open home page without login, verify restaurants render, click through to details, search, filter, add to cart, verify checkout prompts login. BUG-010 cannot reproduce (closed). BUG-011 verified (closed). Unblocked.",
     "priority": "P0",
     "platform": "QA",
@@ -1718,11 +1718,11 @@
     "blocked": "",
     "ac": [
       {
-        "t": "Open http://localhost:3000 in incognito \u2014 restaurants visible",
+        "t": "Open http://localhost:3000 in incognito — restaurants visible",
         "d": true
       },
       {
-        "t": "Click restaurant card \u2014 details page loads with menu",
+        "t": "Click restaurant card — details page loads with menu",
         "d": true
       },
       {
@@ -1734,11 +1734,11 @@
         "d": true
       },
       {
-        "t": "Add items to cart as guest \u2014 works",
+        "t": "Add items to cart as guest — works",
         "d": true
       },
       {
-        "t": "Checkout as guest \u2014 shows login prompt, not error",
+        "t": "Checkout as guest — shows login prompt, not error",
         "d": true
       },
       {
@@ -1754,7 +1754,7 @@
   {
     "id": "M6-01",
     "col": "done",
-    "title": "M6-01: Guest Checkout \u2014 Backend",
+    "title": "M6-01: Guest Checkout — Backend",
     "desc": "Allow order placement without login. New POST /api/order/guest endpoint accepts inline address + contact info. Guest orders stored with guest_name/email/phone instead of customer_id.",
     "priority": "P1",
     "platform": "Backend",
@@ -1788,7 +1788,7 @@
         "d": true
       },
       {
-        "t": "Existing authenticated order flow unchanged \u2014 no regression",
+        "t": "Existing authenticated order flow unchanged — no regression",
         "d": true
       },
       {
@@ -1800,14 +1800,14 @@
   {
     "id": "M6-02",
     "col": "backlog",
-    "title": "M6-02: Guest Checkout \u2014 Frontend",
+    "title": "M6-02: Guest Checkout — Frontend",
     "desc": "Checkout flow works without login. Guests enter address + contact info inline. After order, shown tracking page with order UUID.",
     "priority": "P1",
     "platform": "Frontend",
     "milestone": "M6",
     "owner": "Dev 2",
     "estimate": "5 hrs",
-    "blocked": "M6-01",
+    "blocked": "",
     "ac": [
       {
         "t": "Details page: checkout button works for guests (no login prompt)",
@@ -1838,7 +1838,7 @@
         "d": false
       },
       {
-        "t": "Logged-in checkout flow unchanged \u2014 no regression",
+        "t": "Logged-in checkout flow unchanged — no regression",
         "d": false
       }
     ]
@@ -1846,21 +1846,21 @@
   {
     "id": "M6-03",
     "col": "backlog",
-    "title": "M6-03: Guest Checkout \u2014 QA E2E",
+    "title": "M6-03: Guest Checkout — QA E2E",
     "desc": "Full E2E validation of guest checkout flow end to end.",
     "priority": "P1",
     "platform": "QA",
     "milestone": "M6",
     "owner": "QA",
     "estimate": "2 hrs",
-    "blocked": "M6-01, M6-02",
+    "blocked": "M6-02",
     "ac": [
       {
         "t": "Guest adds items to cart from restaurant details page",
         "d": false
       },
       {
-        "t": "Guest clicks checkout \u2014 no login redirect, goes to checkout page",
+        "t": "Guest clicks checkout — no login redirect, goes to checkout page",
         "d": false
       },
       {
