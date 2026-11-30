@@ -1631,9 +1631,9 @@
   },
   {
     "id": "BUG-010",
-    "col": "review",
+    "col": "done",
     "title": "BUG-010: Guest users cannot see restaurants on home page",
-    "desc": "CANNOT REPRODUCE (Dev 2, 2026-11-30): Playwright headless test in clean browser context (no session) shows all 62 restaurants loading, search works, category filter works, add-to-cart works, checkout prompts login, 0 JS errors. Only issue found: 54 CSV-imported restaurants have broken photo URLs (example.com/bulk*.jpg). Original report may have been due to backend being down or stale browser cache.",
+    "desc": "CANNOT REPRODUCE (Dev 2, 2026-11-30): Playwright headless test in clean browser context (no session) shows all 62 restaurants loading, search works, category filter works, add-to-cart works, checkout prompts login, 0 JS errors. Only issue found: 54 CSV-imported restaurants have broken photo URLs (example.com/bulk*.jpg). Original report may have been due to backend being down or stale browser cache. RESOLUTION: Cannot reproduce. Playwright headless tests pass all 6 ACs in clean guest context. 62 restaurant cards render. User confirmed working.",
     "priority": "P0",
     "platform": "Frontend",
     "milestone": "M6",
@@ -1709,13 +1709,13 @@
     "id": "BUG-012",
     "col": "backlog",
     "title": "BUG-012: QA — Guest browsing E2E validation",
-    "desc": "Full E2E test of guest experience: open home page without login, verify restaurants render, click through to details, search, filter, add to cart, verify checkout prompts login.",
+    "desc": "Full E2E test of guest experience: open home page without login, verify restaurants render, click through to details, search, filter, add to cart, verify checkout prompts login. BUG-010 cannot reproduce (closed). BUG-011 verified (closed). Unblocked.",
     "priority": "P0",
     "platform": "QA",
     "milestone": "M6",
     "owner": "QA",
     "estimate": "1 hr",
-    "blocked": "BUG-010, BUG-011",
+    "blocked": "",
     "ac": [
       {
         "t": "Open http://localhost:3000 in incognito — restaurants visible",
@@ -1747,6 +1747,144 @@
       },
       {
         "t": "Add integration test class: guest access to all public endpoints (no Bearer token)",
+        "d": false
+      }
+    ]
+  },
+  {
+    "id": "M6-01",
+    "col": "backlog",
+    "title": "M6-01: Guest Checkout — Backend",
+    "desc": "Allow order placement without login. New POST /api/order/guest endpoint accepts inline address + contact info. Guest orders stored with guest_name/email/phone instead of customer_id.",
+    "priority": "P1",
+    "platform": "Backend",
+    "milestone": "M6",
+    "owner": "Dev 1",
+    "estimate": "5 hrs",
+    "blocked": "",
+    "ac": [
+      {
+        "t": "DB migration: orders table adds guest_name, guest_email, guest_phone (nullable)",
+        "d": false
+      },
+      {
+        "t": "DB migration: orders.customer_id becomes nullable (guest orders have no customer)",
+        "d": false
+      },
+      {
+        "t": "POST /api/order/guest accepts: items, restaurant_id, bill, payment_id, inline address (flat/locality/city/pincode/state_id), guest_name, guest_email, guest_phone",
+        "d": false
+      },
+      {
+        "t": "Validation: guest_email or guest_phone required; inline address required",
+        "d": false
+      },
+      {
+        "t": "Returns order UUID for guest tracking",
+        "d": false
+      },
+      {
+        "t": "GET /api/order/{uuid}/status works without auth (order UUID is the access control)",
+        "d": false
+      },
+      {
+        "t": "Existing authenticated order flow unchanged — no regression",
+        "d": false
+      },
+      {
+        "t": "Update API_CONTRACT.md with guest order endpoints",
+        "d": false
+      }
+    ]
+  },
+  {
+    "id": "M6-02",
+    "col": "backlog",
+    "title": "M6-02: Guest Checkout — Frontend",
+    "desc": "Checkout flow works without login. Guests enter address + contact info inline. After order, shown tracking page with order UUID.",
+    "priority": "P1",
+    "platform": "Frontend",
+    "milestone": "M6",
+    "owner": "Dev 2",
+    "estimate": "5 hrs",
+    "blocked": "M6-01",
+    "ac": [
+      {
+        "t": "Details page: checkout button works for guests (no login prompt)",
+        "d": false
+      },
+      {
+        "t": "Checkout detects guest vs logged-in; guest sees inline address form (not saved addresses tab)",
+        "d": false
+      },
+      {
+        "t": "Guest address form: flat/building, locality, city, pincode, state dropdown",
+        "d": false
+      },
+      {
+        "t": "Guest contact form: name, email, phone (email or phone required)",
+        "d": false
+      },
+      {
+        "t": "Payment step works same as logged-in flow",
+        "d": false
+      },
+      {
+        "t": "Place order calls POST /api/order/guest with inline data",
+        "d": false
+      },
+      {
+        "t": "After order: redirect to tracking page with order UUID",
+        "d": false
+      },
+      {
+        "t": "Logged-in checkout flow unchanged — no regression",
+        "d": false
+      }
+    ]
+  },
+  {
+    "id": "M6-03",
+    "col": "backlog",
+    "title": "M6-03: Guest Checkout — QA E2E",
+    "desc": "Full E2E validation of guest checkout flow end to end.",
+    "priority": "P1",
+    "platform": "QA",
+    "milestone": "M6",
+    "owner": "QA",
+    "estimate": "2 hrs",
+    "blocked": "M6-01, M6-02",
+    "ac": [
+      {
+        "t": "Guest adds items to cart from restaurant details page",
+        "d": false
+      },
+      {
+        "t": "Guest clicks checkout — no login redirect, goes to checkout page",
+        "d": false
+      },
+      {
+        "t": "Guest enters new address inline + name + email",
+        "d": false
+      },
+      {
+        "t": "Guest selects payment method and places order",
+        "d": false
+      },
+      {
+        "t": "Order confirmation shown with order UUID",
+        "d": false
+      },
+      {
+        "t": "Guest can view order status via tracking page (no auth)",
+        "d": false
+      },
+      {
+        "t": "Logged-in user checkout still works as before (saved addresses, etc.)",
+        "d": false
+      },
+      {
+        "t": "No JS console errors in guest checkout flow",
         "d": false
       }
     ]
