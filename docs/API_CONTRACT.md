@@ -959,7 +959,85 @@ All fields optional — only provided fields are updated.
 
 ---
 
-## DB Migrations (M3–M5)
+## New Endpoints for M6 — Guest Checkout
+
+---
+
+### 30. Guest — Place Order (M6-01)
+
+**Endpoint:** `POST /order/guest`
+**Auth:** None (public endpoint)
+
+**Request:**
+```json
+{
+  "guest_name": "Jane Doe",
+  "guest_email": "jane@example.com",
+  "guest_phone": "9876543210",
+  "restaurant_id": "restaurant-uuid",
+  "bill": 450.0,
+  "discount": 0,
+  "payment_id": "payment-uuid",
+  "coupon_id": "coupon-uuid",
+  "address": {
+    "flat_buil_number": "123, Building A",
+    "locality": "MG Road",
+    "city": "Bangalore",
+    "pincode": "560001",
+    "state_uuid": "state-uuid"
+  },
+  "item_quantities": [
+    {"item_id": "item-uuid", "quantity": 2, "price": 225}
+  ]
+}
+```
+
+**Validation:**
+- `guest_email` or `guest_phone` required (at least one)
+- `address` object required with `city`, `pincode`, `state_uuid`
+- `restaurant_id` required
+
+**Response (201 Created):**
+```json
+{
+  "id": "order-uuid",
+  "status": "ORDER SUCCESSFULLY PLACED",
+  "message": "Track your order at GET /api/order/{order-uuid}/status"
+}
+```
+
+**Errors:**
+| Status | Code | Message |
+|--------|------|---------|
+| 400 | GCO-001 | guest_email or guest_phone is required |
+| 400 | GCO-002 | Inline address is required for guest orders |
+| 400 | GCO-003 | Address must include city, pincode, and state_uuid |
+| 400 | SAR-001 | No field can be empty |
+| 404 | RNF-001 | Restaurant not found |
+| 404 | ANF-002 | State not found |
+
+---
+
+### 31. Order Status — Public Access (M6-01)
+
+**Endpoint:** `GET /order/{orderUuid}/status`
+**Auth:** Optional (works with or without Bearer token — UUID is access control for guest orders)
+
+**Response (200 OK):**
+```json
+{
+  "id": "order-uuid",
+  "status": "PLACED",
+  "status_updated_at": null,
+  "date": "2026-11-30T16:15:41.015131"
+}
+```
+
+**Notes:** This endpoint previously required auth. Now auth is optional — if a Bearer token is provided it is validated, otherwise the endpoint works without it. The order UUID serves as the access token for guest tracking.
+
+---
+
+## DB Migrations (M3–M6)
 
 Execute after M1 migrations. All are additive.
 
@@ -1010,9 +1088,23 @@ CREATE TABLE customer_favorite (
 );
 ```
 
+### V11__fix_item_types.sql
+```sql
+UPDATE item SET type = 'VEG' WHERE type = '0';
+UPDATE item SET type = 'NON_VEG' WHERE type = '1';
+```
+
+### V12__guest_checkout.sql
+```sql
+ALTER TABLE orders ALTER COLUMN customer_id DROP NOT NULL;
+ALTER TABLE orders ADD COLUMN guest_name VARCHAR(100);
+ALTER TABLE orders ADD COLUMN guest_email VARCHAR(200);
+ALTER TABLE orders ADD COLUMN guest_phone VARCHAR(20);
+```
+
 ---
 
-## New Java Classes (M3–M5)
+## New Java Classes (M3–M6)
 
 | Class | Module | Owner | Card |
 |-------|--------|-------|------|

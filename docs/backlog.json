@@ -1753,7 +1753,7 @@
   },
   {
     "id": "M6-01",
-    "col": "progress",
+    "col": "review",
     "title": "M6-01: Guest Checkout \u2014 Backend",
     "desc": "Allow order placement without login. New POST /api/order/guest endpoint accepts inline address + contact info. Guest orders stored with guest_name/email/phone instead of customer_id.",
     "priority": "P1",
@@ -1765,35 +1765,35 @@
     "ac": [
       {
         "t": "DB migration: orders table adds guest_name, guest_email, guest_phone (nullable)",
-        "d": false
+        "d": true
       },
       {
         "t": "DB migration: orders.customer_id becomes nullable (guest orders have no customer)",
-        "d": false
+        "d": true
       },
       {
         "t": "POST /api/order/guest accepts: items, restaurant_id, bill, payment_id, inline address (flat/locality/city/pincode/state_id), guest_name, guest_email, guest_phone",
-        "d": false
+        "d": true
       },
       {
         "t": "Validation: guest_email or guest_phone required; inline address required",
-        "d": false
+        "d": true
       },
       {
         "t": "Returns order UUID for guest tracking",
-        "d": false
+        "d": true
       },
       {
         "t": "GET /api/order/{uuid}/status works without auth (order UUID is the access control)",
-        "d": false
+        "d": true
       },
       {
         "t": "Existing authenticated order flow unchanged \u2014 no regression",
-        "d": false
+        "d": true
       },
       {
         "t": "Update API_CONTRACT.md with guest order endpoints",
-        "d": false
+        "d": true
       }
     ]
   },
