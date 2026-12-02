@@ -1891,7 +1891,7 @@
   },
   {
     "id": "M6-04",
-    "col": "backlog",
+    "col": "review",
     "title": "M6-04: Add favicon to frontend app",
     "desc": "The app has no favicon — index.html references public/favicon.ico but the file is missing. Add a branded favicon (food/utensil theme in coral-red #E23744). Include favicon.ico (16x16, 32x32), apple-touch-icon (180x180), and update manifest.json with icons.",
     "priority": "P2",
@@ -1903,31 +1903,31 @@
     "ac": [
       {
         "t": "favicon.ico (16x16 + 32x32) in public/ — visible in browser tab",
-        "d": false
+        "d": true
       },
       {
         "t": "apple-touch-icon.png (180x180) in public/",
-        "d": false
+        "d": true
       },
       {
         "t": "favicon-16x16.png and favicon-32x32.png in public/",
-        "d": false
+        "d": true
       },
       {
         "t": "index.html link tags updated for all icon sizes",
-        "d": false
+        "d": true
       },
       {
         "t": "manifest.json updated with icon entries",
-        "d": false
+        "d": true
       },
       {
         "t": "Icon uses app brand color (#E23744) with food/utensil theme",
-        "d": false
+        "d": true
       },
       {
         "t": "No broken icon references in browser console",
-        "d": false
+        "d": true
       }
     ]
   }
