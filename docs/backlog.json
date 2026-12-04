@@ -971,7 +971,7 @@
   },
   {
     "id": "f02",
-    "col": "progress",
+    "col": "review",
     "title": "Forgot Password / Reset Email",
     "desc": "Logged-out user enters email to receive a password-reset link; link opens a form to set a new password. Token single-use, 1-hour expiry. Rate-limited.",
     "priority": "P1",
@@ -983,31 +983,31 @@
     "ac": [
       {
         "t": "POST /auth/forgot-password accepts email, sends reset link; always returns 200 (no user-enum leak)",
-        "d": false
+        "d": true
       },
       {
         "t": "POST /auth/reset-password accepts token + new password; resets password, invalidates token",
-        "d": false
+        "d": true
       },
       {
         "t": "Token stored hashed in DB, expires in 1 hour, single-use",
-        "d": false
+        "d": true
       },
       {
         "t": "Rate limit: max 3 reset requests per email per hour",
-        "d": false
+        "d": true
       },
       {
         "t": "Frontend: Forgot password link on login page opens email form",
-        "d": false
+        "d": true
       },
       {
         "t": "Frontend: /reset-password/{token} page with new-password + confirm fields",
-        "d": false
+        "d": true
       },
       {
         "t": "Expired/used/invalid token shows clear error with Request new link button",
-        "d": false
+        "d": true
       }
     ]
   },
@@ -1016,9 +1016,9 @@
     "col": "progress",
     "title": "Facebook / Apple OAuth2",
     "desc": "Add Facebook and Apple OAuth2 as additional social login options. Account linking when email matches existing account.",
-    "priority": "P3",
+    "priority": "P2",
     "platform": "Both",
-    "milestone": "Future",
+    "milestone": "M6",
     "owner": "Dev 1 + Dev 2",
     "estimate": "6 hrs",
     "blocked": "",
@@ -1928,6 +1928,142 @@
       {
         "t": "No broken icon references in browser console",
         "d": true
+      }
+    ]
+  },
+  {
+    "id": "f02-QA",
+    "col": "backlog",
+    "title": "f02-QA: Forgot Password — QA E2E Validation",
+    "desc": "Full E2E validation of forgot password / reset email flow. Backend + frontend + MailHog.",
+    "priority": "P1",
+    "platform": "QA",
+    "milestone": "M6",
+    "owner": "QA",
+    "estimate": "1 hr",
+    "blocked": "f02",
+    "ac": [
+      {
+        "t": "POST /api/auth/forgot-password with valid email → 200, reset email appears in MailHog (http://localhost:8025)",
+        "d": false
+      },
+      {
+        "t": "POST /api/auth/forgot-password with non-existent email → still 200 (no user-enumeration leak)",
+        "d": false
+      },
+      {
+        "t": "POST /api/auth/forgot-password with missing email → 400",
+        "d": false
+      },
+      {
+        "t": "Rate limit: 4th request for same email within 1 hour → silently limited (max 3 tokens)",
+        "d": false
+      },
+      {
+        "t": "Token stored hashed in DB, expires in 1 hour, single-use",
+        "d": false
+      },
+      {
+        "t": "POST /api/auth/reset-password with valid token + new password → 200, password changed",
+        "d": false
+      },
+      {
+        "t": "POST /api/auth/reset-password with reused token → 400 (single-use enforced)",
+        "d": false
+      },
+      {
+        "t": "POST /api/auth/reset-password with expired/invalid token → 400",
+        "d": false
+      },
+      {
+        "t": "POST /api/auth/reset-password with weak password → 400",
+        "d": false
+      },
+      {
+        "t": "Frontend: Forgot password link visible on login page",
+        "d": false
+      },
+      {
+        "t": "Frontend: /forgot-password page — enter email, submit, see success message",
+        "d": false
+      },
+      {
+        "t": "Frontend: /reset-password/:token page — new password + confirm, validation (match, min 8 chars)",
+        "d": false
+      },
+      {
+        "t": "Frontend: expired/invalid token shows error with Request new link button",
+        "d": false
+      },
+      {
+        "t": "Frontend: successful reset shows confirmation with link to login",
+        "d": false
+      },
+      {
+        "t": "No JS console errors throughout flow",
+        "d": false
+      }
+    ]
+  },
+  {
+    "id": "f03-QA",
+    "col": "backlog",
+    "title": "f03-QA: Facebook / Apple OAuth — QA E2E Validation",
+    "desc": "Full E2E validation of Facebook and Apple social login. Backend + frontend + account linking.",
+    "priority": "P2",
+    "platform": "QA",
+    "milestone": "M6",
+    "owner": "QA",
+    "estimate": "1 hr",
+    "blocked": "f03",
+    "ac": [
+      {
+        "t": "POST /api/customer/facebook-login with valid token → 200, JWT returned, user created/linked",
+        "d": false
+      },
+      {
+        "t": "POST /api/customer/facebook-login with invalid token → 401",
+        "d": false
+      },
+      {
+        "t": "POST /api/customer/apple-login with valid identity token → 200, JWT returned, user created/linked",
+        "d": false
+      },
+      {
+        "t": "POST /api/customer/apple-login with invalid token → 401",
+        "d": false
+      },
+      {
+        "t": "Account linking: Facebook login with email matching existing Google user → accounts linked, no duplicate",
+        "d": false
+      },
+      {
+        "t": "Account linking: Apple login with email matching existing email user → accounts linked, no duplicate",
+        "d": false
+      },
+      {
+        "t": "DB: auth_provider column populated correctly (EMAIL, GOOGLE, FACEBOOK, APPLE)",
+        "d": false
+      },
+      {
+        "t": "Frontend: Facebook + Apple buttons visible on login/register page, matching Google style",
+        "d": false
+      },
+      {
+        "t": "Frontend: Facebook login flow works end-to-end (redirect, token, auth)",
+        "d": false
+      },
+      {
+        "t": "Frontend: Apple login flow works end-to-end (redirect, token, auth)",
+        "d": false
+      },
+      {
+        "t": "Frontend: User profile shows linked auth providers",
+        "d": false
+      },
+      {
+        "t": "No JS console errors throughout flow",
+        "d": false
       }
     ]
   }
