@@ -971,7 +971,7 @@
   },
   {
     "id": "f02",
-    "col": "backlog",
+    "col": "progress",
     "title": "Forgot Password / Reset Email",
     "desc": "Logged-out user enters email to receive a password-reset link; link opens a form to set a new password. Token single-use, 1-hour expiry. Rate-limited.",
     "priority": "P1",
@@ -1013,7 +1013,7 @@
   },
   {
     "id": "f03",
-    "col": "backlog",
+    "col": "progress",
     "title": "Facebook / Apple OAuth2",
     "desc": "Add Facebook and Apple OAuth2 as additional social login options. Account linking when email matches existing account.",
     "priority": "P3",
