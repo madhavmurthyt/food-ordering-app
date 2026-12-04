@@ -1037,6 +1037,135 @@ All fields optional — only provided fields are updated.
 
 ---
 
+### 32. Auth — Forgot Password (f02)
+
+**Endpoint:** `POST /auth/forgot-password`
+**Auth:** None (public endpoint)
+
+**Request:**
+```json
+{
+  "email": "user@example.com"
+}
+```
+
+**Response (200 OK — always, even if email not found):**
+```json
+{
+  "message": "If an account with that email exists, a password reset link has been sent."
+}
+```
+
+**Behavior:**
+- Generates a UUID token, stores SHA-256 hash in `password_reset_token` table
+- Token expires in 1 hour, single-use
+- Rate limit: max 3 requests per email per hour (silently ignored after limit)
+- Sends email via JavaMailSender if SMTP configured; logs reset link to console otherwise
+- Always returns 200 to prevent user enumeration
+
+**Errors:**
+| Status | Code | Message |
+|--------|------|---------|
+| 400 | FPW-001 | Email is required |
+
+---
+
+### 33. Auth — Reset Password (f02)
+
+**Endpoint:** `POST /auth/reset-password`
+**Auth:** None (token-based)
+
+**Request:**
+```json
+{
+  "token": "uuid-from-email-link",
+  "new_password": "NewPass1!"
+}
+```
+
+**Response (200 OK):**
+```json
+{
+  "message": "PASSWORD RESET SUCCESSFULLY"
+}
+```
+
+**Validation:**
+- Password: min 8 chars, one uppercase, one digit, one special char (#@$%&*!^)
+- Token must be valid (exists, not expired, not used)
+
+**Errors:**
+| Status | Code | Message |
+|--------|------|---------|
+| 400 | RPW-001 | Token is required |
+| 400 | RPW-002 | New password is required |
+| 400 | RPW-003 | Password must be at least 8 chars with one uppercase, one digit, and one special character |
+| 400 | RPW-004 | Invalid or expired reset token |
+
+---
+
+### 34. Customer — Facebook Login (f03)
+
+**Endpoint:** `POST /customer/facebook-login`
+**Auth:** None (public)
+
+**Request:**
+```json
+{
+  "access_token": "facebook-user-access-token"
+}
+```
+
+**Response (200 OK):**
+Same as Google login — returns LoginResponse with `access-token` header.
+
+**Behavior:**
+- Verifies token with Facebook Graph API (`/me?fields=id,name,email`)
+- If email matches existing user, links account (sets auth_provider=FACEBOOK, provider_id)
+- If new user, creates account with Facebook profile data
+- Returns JWT access token in `access-token` response header
+
+**Config:** `FACEBOOK_APP_ID`, `FACEBOOK_APP_SECRET` env vars. Returns ATH-005 when not configured.
+
+**Errors:**
+| Status | Code | Message |
+|--------|------|---------|
+| 401 | ATH-005 | Facebook access token is required |
+| 401 | ATH-005 | Invalid Facebook access token |
+
+---
+
+### 35. Customer — Apple Login (f03)
+
+**Endpoint:** `POST /customer/apple-login`
+**Auth:** None (public)
+
+**Request:**
+```json
+{
+  "identity_token": "apple-identity-token-jwt"
+}
+```
+
+**Response (200 OK):**
+Same as Google login — returns LoginResponse with `access-token` header.
+
+**Behavior:**
+- Decodes Apple identity token (JWT), validates issuer (`https://appleid.apple.com`) and audience (`APPLE_CLIENT_ID`)
+- If email matches existing user, links account (sets auth_provider=APPLE, provider_id=sub)
+- If new user, creates account with Apple token claims
+- Returns JWT access token in `access-token` response header
+
+**Config:** `APPLE_CLIENT_ID`, `APPLE_TEAM_ID`, `APPLE_KEY_ID` env vars. Returns ATH-006 when not configured.
+
+**Errors:**
+| Status | Code | Message |
+|--------|------|---------|
+| 401 | ATH-006 | Apple identity token is required |
+| 401 | ATH-006 | Invalid Apple identity token |
+
+---
+
 ## DB Migrations (M3–M6)
 
 Execute after M1 migrations. All are additive.
@@ -1100,6 +1229,20 @@ ALTER TABLE orders ALTER COLUMN customer_id DROP NOT NULL;
 ALTER TABLE orders ADD COLUMN guest_name VARCHAR(100);
 ALTER TABLE orders ADD COLUMN guest_email VARCHAR(200);
 ALTER TABLE orders ADD COLUMN guest_phone VARCHAR(20);
+```
+
+### V13__password_reset_tokens.sql
+```sql
+CREATE TABLE password_reset_token (
+    id SERIAL PRIMARY KEY,
+    customer_id INTEGER NOT NULL REFERENCES customer(id) ON DELETE CASCADE,
+    token_hash VARCHAR(64) NOT NULL,
+    expires_at TIMESTAMP NOT NULL,
+    used BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
+CREATE INDEX idx_password_reset_token_hash ON password_reset_token(token_hash);
+CREATE INDEX idx_password_reset_token_customer ON password_reset_token(customer_id);
 ```
 
 ---
