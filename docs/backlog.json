@@ -402,23 +402,23 @@
     "blocked": "",
     "ac": [
       {
-        "t": "POST /api/admin/restaurants — ADMIN creates restaurant (name, photo_url, avg_price, address)",
+        "t": "POST /api/admin/restaurants \u2014 ADMIN creates restaurant (name, photo_url, avg_price, address)",
         "d": true
       },
       {
-        "t": "POST /api/admin/restaurants/{uuid}/items — ADMIN adds menu items to any restaurant",
+        "t": "POST /api/admin/restaurants/{uuid}/items \u2014 ADMIN adds menu items to any restaurant",
         "d": true
       },
       {
-        "t": "PUT /api/admin/restaurants/{uuid}/items/{itemUuid} — ADMIN edits any menu item",
+        "t": "PUT /api/admin/restaurants/{uuid}/items/{itemUuid} \u2014 ADMIN edits any menu item",
         "d": true
       },
       {
-        "t": "DELETE /api/admin/restaurants/{uuid}/items/{itemUuid} — ADMIN removes menu item",
+        "t": "DELETE /api/admin/restaurants/{uuid}/items/{itemUuid} \u2014 ADMIN removes menu item",
         "d": true
       },
       {
-        "t": "POST /api/admin/restaurants/{uuid}/categories — ADMIN assigns categories",
+        "t": "POST /api/admin/restaurants/{uuid}/categories \u2014 ADMIN assigns categories",
         "d": true
       },
       {
@@ -494,7 +494,7 @@
     "blocked": "",
     "ac": [
       {
-        "t": "POST /api/admin/restaurants/{uuid}/invite — generates unique invite token (UUID, 7-day expiry)",
+        "t": "POST /api/admin/restaurants/{uuid}/invite \u2014 generates unique invite token (UUID, 7-day expiry)",
         "d": true
       },
       {
@@ -502,11 +502,11 @@
         "d": true
       },
       {
-        "t": "GET /api/invite/{token} — public, returns restaurant name + invite status",
+        "t": "GET /api/invite/{token} \u2014 public, returns restaurant name + invite status",
         "d": true
       },
       {
-        "t": "Frontend: /invite/{token} route — shows restaurant name + \"Create account to manage\"",
+        "t": "Frontend: /invite/{token} route \u2014 shows restaurant name + \"Create account to manage\"",
         "d": true
       },
       {
@@ -530,7 +530,7 @@
   {
     "id": "M3-04",
     "col": "done",
-    "title": "M3-04: Owner Portal — Backend",
+    "title": "M3-04: Owner Portal \u2014 Backend",
     "desc": "Self-serve portal. Owners without invite create new restaurant (PENDING). Owners via invite manage pre-created restaurant.",
     "priority": "P1",
     "platform": "Backend",
@@ -544,27 +544,27 @@
         "d": true
       },
       {
-        "t": "POST /api/restaurant — RESTAURANT_OWNER creates restaurant (status=PENDING)",
+        "t": "POST /api/restaurant \u2014 RESTAURANT_OWNER creates restaurant (status=PENDING)",
         "d": true
       },
       {
-        "t": "PUT /api/restaurant/{uuid} — owner edits own restaurant only",
+        "t": "PUT /api/restaurant/{uuid} \u2014 owner edits own restaurant only",
         "d": true
       },
       {
-        "t": "POST /api/restaurant/{uuid}/item — add menu item",
+        "t": "POST /api/restaurant/{uuid}/item \u2014 add menu item",
         "d": true
       },
       {
-        "t": "PUT /api/restaurant/{uuid}/item/{itemUuid} — edit item",
+        "t": "PUT /api/restaurant/{uuid}/item/{itemUuid} \u2014 edit item",
         "d": true
       },
       {
-        "t": "DELETE /api/restaurant/{uuid}/item/{itemUuid} — remove item",
+        "t": "DELETE /api/restaurant/{uuid}/item/{itemUuid} \u2014 remove item",
         "d": true
       },
       {
-        "t": "GET /api/restaurant/mine — list restaurants owned by current user",
+        "t": "GET /api/restaurant/mine \u2014 list restaurants owned by current user",
         "d": true
       },
       {
@@ -580,7 +580,7 @@
   {
     "id": "M3-05",
     "col": "done",
-    "title": "M3-05: Owner Portal — Frontend",
+    "title": "M3-05: Owner Portal \u2014 Frontend",
     "desc": "/my-restaurant route with RESTAURANT_OWNER guard. Create/edit restaurant, menu CRUD, orders, status badge.",
     "priority": "P1",
     "platform": "Web",
@@ -636,7 +636,7 @@
     "blocked": "",
     "ac": [
       {
-        "t": "/for-restaurants route — public, no auth required",
+        "t": "/for-restaurants route \u2014 public, no auth required",
         "d": true
       },
       {
@@ -706,7 +706,7 @@
   {
     "id": "M3-08",
     "col": "done",
-    "title": "M3-08: QA — Milestone 3 E2E",
+    "title": "M3-08: QA \u2014 Milestone 3 E2E",
     "desc": "Full E2E: admin creates restaurant + menu, invite link flow, owner self-serve, PENDING approval, Docker.",
     "priority": "P0",
     "platform": "QA",
@@ -770,11 +770,11 @@
         "d": true
       },
       {
-        "t": "GET /api/order/{uuid}/status — returns current status",
+        "t": "GET /api/order/{uuid}/status \u2014 returns current status",
         "d": true
       },
       {
-        "t": "PUT /api/order/{uuid}/status — ADMIN or RESTAURANT_OWNER can update",
+        "t": "PUT /api/order/{uuid}/status \u2014 ADMIN or RESTAURANT_OWNER can update",
         "d": true
       },
       {
@@ -808,15 +808,15 @@
         "d": true
       },
       {
-        "t": "POST /api/customer/favorites/{restaurantUuid} — add",
+        "t": "POST /api/customer/favorites/{restaurantUuid} \u2014 add",
         "d": true
       },
       {
-        "t": "DELETE /api/customer/favorites/{restaurantUuid} — remove",
+        "t": "DELETE /api/customer/favorites/{restaurantUuid} \u2014 remove",
         "d": true
       },
       {
-        "t": "GET /api/customer/favorites — list",
+        "t": "GET /api/customer/favorites \u2014 list",
         "d": true
       },
       {
@@ -910,7 +910,7 @@
     "blocked": "",
     "ac": [
       {
-        "t": "POST /api/admin/restaurants/import — accepts CSV file (multipart)",
+        "t": "POST /api/admin/restaurants/import \u2014 accepts CSV file (multipart)",
         "d": true
       },
       {
@@ -1406,7 +1406,7 @@
   {
     "id": "BUG-004",
     "col": "done",
-    "title": "BUG-004: addMenuItem 500 — Hibernate flush order",
+    "title": "BUG-004: addMenuItem 500 \u2014 Hibernate flush order",
     "desc": "POST /admin/restaurants/{uuid}/items and POST /restaurant/{uuid}/item both return 500. Root cause: AdminService.addMenuItem and RestaurantOwnerService.addMenuItem call itemDao.saveItem(item) (persist) then immediately use item.getId() in a native INSERT into restaurant_item. Hibernate has not flushed yet, so getId() returns null, violating the NOT NULL constraint on restaurant_item.item_id. Fix: add entityManager.flush() after persist, or use entityManager.persist + flush, or switch to a JPQL/managed relationship instead of a native query.",
     "priority": "P0",
     "platform": "Backend",
@@ -1420,7 +1420,7 @@
     "id": "BUG-005",
     "col": "done",
     "title": "BUG-005: ItemEntity.type @Size(max=10) incompatible with enum",
-    "desc": "REOPENED AGAIN: @Enumerated(EnumType.STRING) was added (GET /restaurant now works), but @Size(max=10) remains on the type field. @Size has no validator for enums → UnexpectedTypeException on any item INSERT (addMenuItem). Fix: remove @Size(max=10) from the type field in ItemEntity.java (the column length is enforced by the DB, not the validator).",
+    "desc": "REOPENED AGAIN: @Enumerated(EnumType.STRING) was added (GET /restaurant now works), but @Size(max=10) remains on the type field. @Size has no validator for enums \u2192 UnexpectedTypeException on any item INSERT (addMenuItem). Fix: remove @Size(max=10) from the type field in ItemEntity.java (the column length is enforced by the DB, not the validator).",
     "priority": "P0",
     "platform": "Backend",
     "milestone": "M3",
@@ -1472,7 +1472,7 @@
     "id": "BUG-009",
     "col": "done",
     "title": "BUG-009: Owner portal missing edit restaurant details UI",
-    "desc": "M3-05 AC 'Edit restaurant details' — owner portal has no form to edit restaurant name, photo URL, avg price, or address. Also missing: incoming orders list UI. Blocked by BUG-007 and BUG-008 (backend endpoints needed first).",
+    "desc": "M3-05 AC 'Edit restaurant details' \u2014 owner portal has no form to edit restaurant name, photo URL, avg price, or address. Also missing: incoming orders list UI. Blocked by BUG-007 and BUG-008 (backend endpoints needed first).",
     "priority": "P0",
     "platform": "Frontend",
     "milestone": "M3",
@@ -1560,7 +1560,7 @@
   {
     "id": "M6-QA",
     "col": "backlog",
-    "title": "M6-QA: QA — Milestone 6 E2E",
+    "title": "M6-QA: QA \u2014 Milestone 6 E2E",
     "desc": "End-to-end validation of all M6 features: password reset, image upload, restaurant hours, cuisine search, order history, self-registration.",
     "priority": "P1",
     "platform": "Both",
@@ -1598,7 +1598,7 @@
   {
     "id": "M7-QA",
     "col": "backlog",
-    "title": "M7-QA: QA — Milestone 7 E2E",
+    "title": "M7-QA: QA \u2014 Milestone 7 E2E",
     "desc": "End-to-end validation of all M7 features: payment gateway, delivery fee, promos, owner analytics.",
     "priority": "P1",
     "platform": "Both",
@@ -1670,7 +1670,7 @@
   {
     "id": "BUG-011",
     "col": "done",
-    "title": "BUG-011: Backend — verify public endpoints return data without auth",
+    "title": "BUG-011: Backend \u2014 verify public endpoints return data without auth",
     "desc": "Verify all public-facing endpoints work without Bearer token: GET /restaurant, GET /restaurant/{uuid}, GET /restaurant/name/{name}, GET /category, GET /restaurant/category/{id}. Currently GET /restaurant returns 200 + 62 restaurants (verified). Confirm no regression.",
     "priority": "P1",
     "platform": "Backend",
@@ -1708,7 +1708,7 @@
   {
     "id": "BUG-012",
     "col": "done",
-    "title": "BUG-012: QA — Guest browsing E2E validation",
+    "title": "BUG-012: QA \u2014 Guest browsing E2E validation",
     "desc": "Full E2E test of guest experience: open home page without login, verify restaurants render, click through to details, search, filter, add to cart, verify checkout prompts login. BUG-010 cannot reproduce (closed). BUG-011 verified (closed). Unblocked.",
     "priority": "P0",
     "platform": "QA",
@@ -1718,11 +1718,11 @@
     "blocked": "",
     "ac": [
       {
-        "t": "Open http://localhost:3000 in incognito — restaurants visible",
+        "t": "Open http://localhost:3000 in incognito \u2014 restaurants visible",
         "d": true
       },
       {
-        "t": "Click restaurant card — details page loads with menu",
+        "t": "Click restaurant card \u2014 details page loads with menu",
         "d": true
       },
       {
@@ -1734,11 +1734,11 @@
         "d": true
       },
       {
-        "t": "Add items to cart as guest — works",
+        "t": "Add items to cart as guest \u2014 works",
         "d": true
       },
       {
-        "t": "Checkout as guest — shows login prompt, not error",
+        "t": "Checkout as guest \u2014 shows login prompt, not error",
         "d": true
       },
       {
@@ -1754,7 +1754,7 @@
   {
     "id": "M6-01",
     "col": "done",
-    "title": "M6-01: Guest Checkout — Backend",
+    "title": "M6-01: Guest Checkout \u2014 Backend",
     "desc": "Allow order placement without login. New POST /api/order/guest endpoint accepts inline address + contact info. Guest orders stored with guest_name/email/phone instead of customer_id.",
     "priority": "P1",
     "platform": "Backend",
@@ -1788,7 +1788,7 @@
         "d": true
       },
       {
-        "t": "Existing authenticated order flow unchanged — no regression",
+        "t": "Existing authenticated order flow unchanged \u2014 no regression",
         "d": true
       },
       {
@@ -1800,7 +1800,7 @@
   {
     "id": "M6-02",
     "col": "done",
-    "title": "M6-02: Guest Checkout — Frontend",
+    "title": "M6-02: Guest Checkout \u2014 Frontend",
     "desc": "Checkout flow works without login. Guests enter address + contact info inline. After order, shown tracking page with order UUID.",
     "priority": "P1",
     "platform": "Frontend",
@@ -1838,7 +1838,7 @@
         "d": true
       },
       {
-        "t": "Logged-in checkout flow unchanged — no regression",
+        "t": "Logged-in checkout flow unchanged \u2014 no regression",
         "d": true
       }
     ]
@@ -1846,7 +1846,7 @@
   {
     "id": "M6-03",
     "col": "done",
-    "title": "M6-03: Guest Checkout — QA E2E",
+    "title": "M6-03: Guest Checkout \u2014 QA E2E",
     "desc": "Full E2E validation of guest checkout flow end to end.",
     "priority": "P1",
     "platform": "QA",
@@ -1860,7 +1860,7 @@
         "d": true
       },
       {
-        "t": "Guest clicks checkout — no login redirect, goes to checkout page",
+        "t": "Guest clicks checkout \u2014 no login redirect, goes to checkout page",
         "d": true
       },
       {
@@ -1893,7 +1893,7 @@
     "id": "M6-04",
     "col": "done",
     "title": "M6-04: Add favicon to frontend app",
-    "desc": "The app has no favicon — index.html references public/favicon.ico but the file is missing. Add a branded favicon (food/utensil theme in coral-red #E23744). Include favicon.ico (16x16, 32x32), apple-touch-icon (180x180), and update manifest.json with icons.",
+    "desc": "The app has no favicon \u2014 index.html references public/favicon.ico but the file is missing. Add a branded favicon (food/utensil theme in coral-red #E23744). Include favicon.ico (16x16, 32x32), apple-touch-icon (180x180), and update manifest.json with icons.",
     "priority": "P2",
     "platform": "Frontend",
     "milestone": "M6",
@@ -1902,7 +1902,7 @@
     "blocked": "",
     "ac": [
       {
-        "t": "favicon.ico (16x16 + 32x32) in public/ — visible in browser tab",
+        "t": "favicon.ico (16x16 + 32x32) in public/ \u2014 visible in browser tab",
         "d": true
       },
       {
@@ -1934,7 +1934,7 @@
   {
     "id": "f02-QA",
     "col": "done",
-    "title": "f02-QA: Forgot Password — QA E2E Validation",
+    "title": "f02-QA: Forgot Password \u2014 QA E2E Validation",
     "desc": "Full E2E validation of forgot password / reset email flow. Backend + frontend + MailHog.",
     "priority": "P1",
     "platform": "QA",
@@ -1944,19 +1944,19 @@
     "blocked": "",
     "ac": [
       {
-        "t": "POST /api/auth/forgot-password with valid email → 200, reset email appears in MailHog (http://localhost:8025)",
+        "t": "POST /api/auth/forgot-password with valid email \u2192 200, reset email appears in MailHog (http://localhost:8025)",
         "d": true
       },
       {
-        "t": "POST /api/auth/forgot-password with non-existent email → still 200 (no user-enumeration leak)",
+        "t": "POST /api/auth/forgot-password with non-existent email \u2192 still 200 (no user-enumeration leak)",
         "d": true
       },
       {
-        "t": "POST /api/auth/forgot-password with missing email → 400",
+        "t": "POST /api/auth/forgot-password with missing email \u2192 400",
         "d": true
       },
       {
-        "t": "Rate limit: 4th request for same email within 1 hour → silently limited (max 3 tokens)",
+        "t": "Rate limit: 4th request for same email within 1 hour \u2192 silently limited (max 3 tokens)",
         "d": true
       },
       {
@@ -1964,19 +1964,19 @@
         "d": true
       },
       {
-        "t": "POST /api/auth/reset-password with valid token + new password → 200, password changed",
+        "t": "POST /api/auth/reset-password with valid token + new password \u2192 200, password changed",
         "d": true
       },
       {
-        "t": "POST /api/auth/reset-password with reused token → 400 (single-use enforced)",
+        "t": "POST /api/auth/reset-password with reused token \u2192 400 (single-use enforced)",
         "d": true
       },
       {
-        "t": "POST /api/auth/reset-password with expired/invalid token → 400",
+        "t": "POST /api/auth/reset-password with expired/invalid token \u2192 400",
         "d": true
       },
       {
-        "t": "POST /api/auth/reset-password with weak password → 400",
+        "t": "POST /api/auth/reset-password with weak password \u2192 400",
         "d": true
       },
       {
@@ -1984,11 +1984,11 @@
         "d": true
       },
       {
-        "t": "Frontend: /forgot-password page — enter email, submit, see success message",
+        "t": "Frontend: /forgot-password page \u2014 enter email, submit, see success message",
         "d": true
       },
       {
-        "t": "Frontend: /reset-password/:token page — new password + confirm, validation (match, min 8 chars)",
+        "t": "Frontend: /reset-password/:token page \u2014 new password + confirm, validation (match, min 8 chars)",
         "d": true
       },
       {
@@ -2009,8 +2009,8 @@
   {
     "id": "f03-QA",
     "col": "done",
-    "title": "f03-QA: Facebook / Apple OAuth — QA E2E Validation",
-    "desc": "Full E2E validation of Facebook and Apple social login. Backend + frontend + account linking. NOTE: 8/12 ACs pass. 4 ACs blocked on real OAuth credentials (FACEBOOK_APP_ID, APPLE_CLIENT_ID). Will complete E2E when creds configured. NOTE: 10/12 ACs done. 2 Apple E2E ACs deferred (need ngrok for HTTPS redirect). 54/54 Playwright tests pass. 11/12 ACs pass. AC10 (Apple browser E2E) deferred — needs ngrok for HTTPS redirect. 55/55 Playwright tests pass.",
+    "title": "f03-QA: Facebook / Apple OAuth \u2014 QA E2E Validation",
+    "desc": "Full E2E validation of Facebook and Apple social login. Backend + frontend + account linking. NOTE: 8/12 ACs pass. 4 ACs blocked on real OAuth credentials (FACEBOOK_APP_ID, APPLE_CLIENT_ID). Will complete E2E when creds configured. NOTE: 10/12 ACs done. 2 Apple E2E ACs deferred (need ngrok for HTTPS redirect). 54/54 Playwright tests pass. 11/12 ACs pass. AC10 (Apple browser E2E) deferred \u2014 needs ngrok for HTTPS redirect. 55/55 Playwright tests pass.",
     "priority": "P2",
     "platform": "QA",
     "milestone": "M6",
@@ -2019,27 +2019,27 @@
     "blocked": "f03",
     "ac": [
       {
-        "t": "POST /api/customer/facebook-login with valid token → 200, JWT returned, user created/linked",
+        "t": "POST /api/customer/facebook-login with valid token \u2192 200, JWT returned, user created/linked",
         "d": true
       },
       {
-        "t": "POST /api/customer/facebook-login with invalid token → 401",
+        "t": "POST /api/customer/facebook-login with invalid token \u2192 401",
         "d": true
       },
       {
-        "t": "POST /api/customer/apple-login with valid identity token → 200, JWT returned, user created/linked",
+        "t": "POST /api/customer/apple-login with valid identity token \u2192 200, JWT returned, user created/linked",
         "d": true
       },
       {
-        "t": "POST /api/customer/apple-login with invalid token → 401",
+        "t": "POST /api/customer/apple-login with invalid token \u2192 401",
         "d": true
       },
       {
-        "t": "Account linking: Facebook login with email matching existing Google user → accounts linked, no duplicate",
+        "t": "Account linking: Facebook login with email matching existing Google user \u2192 accounts linked, no duplicate",
         "d": true
       },
       {
-        "t": "Account linking: Apple login with email matching existing email user → accounts linked, no duplicate",
+        "t": "Account linking: Apple login with email matching existing email user \u2192 accounts linked, no duplicate",
         "d": true
       },
       {
@@ -2110,14 +2110,14 @@
         "d": true
       },
       {
-        "t": "Full flow works: forgot → email → click link → reset page shows with token → reset succeeds",
+        "t": "Full flow works: forgot \u2192 email \u2192 click link \u2192 reset page shows with token \u2192 reset succeeds",
         "d": true
       }
     ]
   },
   {
     "id": "BUG-014",
-    "title": "Backend restart.sh does not source .env — Facebook OAuth creds never loaded",
+    "title": "Backend restart.sh does not source .env \u2014 Facebook OAuth creds never loaded",
     "owner": "Dev1",
     "col": "done",
     "notes": "Fixed in eec11f5. restart.sh now sources .env. Verified: Facebook SDK popup opens with correct App ID, backend calls Graph API.",
@@ -2138,10 +2138,10 @@
   },
   {
     "id": "BUG-015",
-    "title": "Apple OAuth creds missing from backend .env — Apple Sign-In always fails",
+    "title": "Apple OAuth creds missing from backend .env \u2014 Apple Sign-In always fails",
     "owner": "Dev1",
     "col": "done",
-    "notes": "Apple creds added to .env. Verified: crafted JWT with correct aud/iss → 200 + access-token header + user JSON.",
+    "notes": "Apple creds added to .env. Verified: crafted JWT with correct aud/iss \u2192 200 + access-token header + user JSON.",
     "ac": [
       {
         "t": "Backend .env contains APPLE_CLIENT_ID matching frontend config",
@@ -2164,7 +2164,7 @@
   {
     "id": "BUG-014",
     "col": "done",
-    "title": "BUG-014: restart.sh does not source .env — OAuth creds not loaded",
+    "title": "BUG-014: restart.sh does not source .env \u2014 OAuth creds not loaded",
     "desc": "Backend restart.sh runs java -jar without exporting env vars from .env. Facebook/Apple creds are blank at runtime. Fix: source .env or export vars before java -jar.",
     "priority": "P1",
     "platform": "Backend",
@@ -2192,7 +2192,7 @@
     "id": "BUG-015",
     "col": "done",
     "title": "BUG-015: Apple OAuth creds missing from backend .env",
-    "desc": "Backend .env has no APPLE_CLIENT_ID, APPLE_TEAM_ID, APPLE_KEY_ID. User needs to add manually. Not a code bug — config gap.",
+    "desc": "Backend .env has no APPLE_CLIENT_ID, APPLE_TEAM_ID, APPLE_KEY_ID. User needs to add manually. Not a code bug \u2014 config gap.",
     "priority": "P1",
     "platform": "Backend",
     "milestone": "M6",
@@ -2209,6 +2209,31 @@
         "d": true
       }
     ],
-    "notes": "Apple creds added to .env. Verified: crafted JWT with correct aud/iss → 200 + access-token header + user JSON."
+    "notes": "Apple creds added to .env. Verified: crafted JWT with correct aud/iss \u2192 200 + access-token header + user JSON."
+  },
+  {
+    "id": "BUG-016",
+    "title": "Apple Sign-In returns 'invalid_client' \u2014 Services ID not configured in Apple Developer portal",
+    "owner": "Dev1",
+    "col": "backlog",
+    "notes": "Clicking 'Sign in with Apple' opens appleid.apple.com/auth/authorize?client_id=com.madhavt.foodorderingapp.signin \u2014 Apple responds with 'invalid_client / Invalid client.' This is an Apple Developer portal issue, not a code bug. Either: (1) com.madhavt.foodorderingapp.signin is not registered as a Services ID, (2) the redirect URI http://localhost:3000/login is not whitelisted, or (3) Sign in with Apple capability is not enabled. Also note: the backend verifyAppleToken() only checks JWT payload claims (iss/aud) without verifying the signature against Apple's public keys \u2014 a security concern to address separately.",
+    "ac": [
+      {
+        "t": "Services ID com.madhavt.foodorderingapp.signin registered in Apple Developer portal",
+        "d": false
+      },
+      {
+        "t": "Sign in with Apple capability enabled on the Services ID",
+        "d": false
+      },
+      {
+        "t": "Redirect URI (localhost for dev, production domain for prod) whitelisted",
+        "d": false
+      },
+      {
+        "t": "Apple Sign-In popup shows Apple login form instead of invalid_client",
+        "d": false
+      }
+    ]
   }
 ]
