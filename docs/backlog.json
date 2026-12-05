@@ -2268,7 +2268,7 @@
   },
   {
     "id": "BUG-017",
-    "col": "backlog",
+    "col": "done",
     "title": "BUG-017: Apple Sign-In portal config — needs ngrok HTTPS redirect",
     "desc": "Apple Services ID needs Sign In with Apple enabled + HTTPS redirect URI. Localhost not accepted by Apple. Requires ngrok setup for local dev. Portal config task, not code.",
     "priority": "P2",
@@ -2280,15 +2280,15 @@
     "ac": [
       {
         "t": "ngrok configured to tunnel localhost:3000 over HTTPS",
-        "d": false
+        "d": true
       },
       {
         "t": "Apple Services ID redirect URI set to ngrok HTTPS URL",
-        "d": false
+        "d": true
       },
       {
         "t": "Apple Sign-In popup works in real browser (no invalid_client)",
-        "d": false
+        "d": true
       }
     ]
   }
