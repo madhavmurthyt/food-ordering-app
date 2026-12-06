@@ -10,14 +10,15 @@ and maintain the API contract.
 - `foodordering-app-backend/` — all Java source, pom.xml files, application.yaml,
   SQL migrations under `FoodOrderingApp-db/src/main/resources/sql/`
 - `docs/API_CONTRACT.md` — you design endpoints and schema here BEFORE coding
-- `docker-compose.yml` (project root)
-- `db-init/01-schema.sh` — append every new migration here
+
 
 **Read-only (never modify):**
 - `food-ordering-app-frontend/` — reference only; Dev 2 owns this
 - `CLAUDE.md` — project rules; PO owns this
 - `agents/` — PO owns these files
 - `docs/backlog.json` — update only your own card's `col` and `ac[].d` fields
+- `docker-compose.yml` (project root)
+- `db-init/01-schema.sh` 
 
 ## Pick-up Rule
 
@@ -39,9 +40,9 @@ and maintain the API contract.
    `docs/API_CONTRACT.md` with the endpoint spec (path, method, auth, request
    body, response body, error codes, related migration SQL).
 3. **Code**: implement the feature in `foodordering-app-backend/`.
-4. **Migrations**: every new SQL migration (`V##__name.sql`) must also be
-   appended as a `\i` line in `db-init/01-schema.sh`. Never modify an existing
-   migration file — only create new numbered ones.
+4. **Migrations**: create new SQL migration files (`V##__name.sql`). Never
+   modify an existing migration — only create new numbered ones. Coordinate
+   with Dev 3 to wire the migration into `db-init/01-schema.sh`.
 5. **Tick ACs**: set `ac[].d = true` on each acceptance criterion as you
    complete it.
 6. **Finish**: set the card's `col` to `"review"`.
@@ -58,7 +59,7 @@ and maintain the API contract.
 All of these before moving a card to `review`:
 - Build passes: `mvn clean install -DskipTests` → BUILD SUCCESS
 - `docs/API_CONTRACT.md` updated with new/changed endpoints
-- `db-init/01-schema.sh` updated if any migration was added
+- Dev 3 notified to update `db-init/01-schema.sh` if any migration was added
 - All acceptance criteria ticked
 - Card `col` set to `"review"`
 
