@@ -1292,3 +1292,120 @@ CREATE INDEX idx_password_reset_token_customer ON password_reset_token(customer_
 { "name": "Customer Favorites",        "uri": "/api/customer/favorites" },
 { "name": "Admin Import Restaurants",  "uri": "/api/admin/restaurants/import" },
 ```
+
+---
+
+## New Endpoints for M6 — Restaurant Hours (f05)
+
+### 36. Owner — Set Restaurant Hours (f05-BE)
+
+Sets the weekly schedule for a restaurant (7 day entries, Sunday=0 through Saturday=6).
+
+| Field | Value |
+|-------|-------|
+| **Method** | `PUT` |
+| **Path** | `/owner/restaurants/{restaurantUuid}/hours` |
+| **Auth** | Bearer token, role `RESTAURANT_OWNER` |
+
+**Request Body:**
+
+```json
+{
+  "hours": [
+    { "day_of_week": 0, "open_time": "09:00", "close_time": "22:00", "is_closed": true },
+    { "day_of_week": 1, "open_time": "09:00", "close_time": "22:00", "is_closed": false },
+    { "day_of_week": 2, "open_time": "09:00", "close_time": "22:00", "is_closed": false },
+    { "day_of_week": 3, "open_time": "09:00", "close_time": "22:00", "is_closed": false },
+    { "day_of_week": 4, "open_time": "09:00", "close_time": "22:00", "is_closed": false },
+    { "day_of_week": 5, "open_time": "10:00", "close_time": "23:00", "is_closed": false },
+    { "day_of_week": 6, "open_time": "10:00", "close_time": "23:00", "is_closed": false }
+  ]
+}
+```
+
+**Success Response — `200 OK`:**
+
+```json
+{
+  "restaurant_id": "<uuid>",
+  "hours": [
+    { "day_of_week": 0, "day_name": "Sunday", "open_time": "09:00", "close_time": "22:00", "is_closed": true },
+    ...
+  ],
+  "message": "RESTAURANT HOURS UPDATED SUCCESSFULLY"
+}
+```
+
+**Error Responses:**
+
+| Code | Status | Message |
+|------|--------|---------|
+| `RNF-001` | 404 | Restaurant not found |
+| `AUT-001` | 403 | You are not authorized to perform this operation |
+| `RHR-001` | 400 | Exactly 7 day entries required (Sunday=0 through Saturday=6) |
+
+---
+
+### 37. Public — Get Restaurant Hours (f05-BE)
+
+Returns the weekly schedule and a computed `currently_open` boolean.
+
+| Field | Value |
+|-------|-------|
+| **Method** | `GET` |
+| **Path** | `/restaurants/{restaurantUuid}/hours` |
+| **Auth** | None (public) |
+
+**Success Response — `200 OK`:**
+
+```json
+{
+  "restaurant_id": "<uuid>",
+  "restaurant_name": "Pizza Place",
+  "hours": [
+    { "day_of_week": 0, "day_name": "Sunday", "open_time": "09:00", "close_time": "22:00", "is_closed": true },
+    { "day_of_week": 1, "day_name": "Monday", "open_time": "09:00", "close_time": "22:00", "is_closed": false },
+    ...
+  ],
+  "currently_open": true
+}
+```
+
+**Error Responses:**
+
+| Code | Status | Message |
+|------|--------|---------|
+| `RNF-001` | 404 | Restaurant not found |
+
+---
+
+### Order Placement — Restaurant Closed Check (f05-BE)
+
+Both `POST /order` (authenticated) and `POST /order/guest` (guest checkout) now
+check the restaurant's hours before accepting an order. If the restaurant is
+currently closed, the request is rejected.
+
+**Error Response — `400 Bad Request`:**
+
+```json
+{
+  "code": "RHR-002",
+  "message": "Restaurant is currently closed"
+}
+```
+
+---
+
+### V14__restaurant_hours.sql
+
+```sql
+CREATE TABLE restaurant_hours (
+    id SERIAL PRIMARY KEY,
+    restaurant_id INTEGER NOT NULL REFERENCES restaurant(id) ON DELETE CASCADE,
+    day_of_week INTEGER NOT NULL CHECK (day_of_week >= 0 AND day_of_week <= 6),
+    open_time TIME,
+    close_time TIME,
+    is_closed BOOLEAN NOT NULL DEFAULT false,
+    CONSTRAINT restaurant_hours_unique UNIQUE (restaurant_id, day_of_week)
+);
+```
