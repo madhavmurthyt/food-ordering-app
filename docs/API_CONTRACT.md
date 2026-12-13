@@ -1409,3 +1409,100 @@ CREATE TABLE restaurant_hours (
     CONSTRAINT restaurant_hours_unique UNIQUE (restaurant_id, day_of_week)
 );
 ```
+
+---
+
+## New Endpoints for M6 — Item Image Upload (f04)
+
+### 38. Owner — Upload Menu Item Image (f04-BE)
+
+Uploads an image for a menu item. Accepts multipart/form-data, max 5 MB, JPEG/PNG/WebP only.
+Generates a 200x200 thumbnail automatically.
+
+| Field | Value |
+|-------|-------|
+| **Method** | `POST` |
+| **Path** | `/owner/menu-items/{itemId}/image` |
+| **Auth** | Bearer token, role `RESTAURANT_OWNER` |
+| **Content-Type** | `multipart/form-data` |
+
+**Request:** multipart field `file` (max 5 MB, JPEG/PNG/WebP)
+
+**Success Response — `200 OK`:**
+
+```json
+{
+  "item_id": "<uuid>",
+  "image_url": "/api/images/abc123.jpg",
+  "thumbnail_url": "/api/images/thumb_abc123.jpg",
+  "message": "IMAGE UPLOADED SUCCESSFULLY"
+}
+```
+
+**Error Responses:**
+
+| Code | Status | Message |
+|------|--------|---------|
+| `IMG-001` | 400 | File is required |
+| `IMG-002` | 400 | File exceeds maximum size of 5 MB |
+| `IMG-003` | 400 | Only JPEG, PNG, and WebP images are allowed |
+| `INF-001` | 404 | Item not found |
+| `AUT-001` | 403 | You are not authorized to perform this operation |
+
+---
+
+### 39. Public — Serve Image (f04-BE)
+
+Serves uploaded images from the storage directory with cache headers.
+
+| Field | Value |
+|-------|-------|
+| **Method** | `GET` |
+| **Path** | `/images/{filename}` |
+| **Auth** | None (public) |
+
+**Success Response — `200 OK`:** Binary image data with appropriate Content-Type and `Cache-Control: public, max-age=86400` header.
+
+**Error Responses:**
+
+| Code | Status | Message |
+|------|--------|---------|
+| `IMG-004` | 404 | Image not found |
+
+---
+
+### 40. Owner — Delete Menu Item Image (f04-BE)
+
+Removes the image files and nulls the DB columns.
+
+| Field | Value |
+|-------|-------|
+| **Method** | `DELETE` |
+| **Path** | `/owner/menu-items/{itemId}/image` |
+| **Auth** | Bearer token, role `RESTAURANT_OWNER` |
+
+**Success Response — `200 OK`:**
+
+```json
+{
+  "item_id": "<uuid>",
+  "message": "IMAGE DELETED SUCCESSFULLY"
+}
+```
+
+**Error Responses:**
+
+| Code | Status | Message |
+|------|--------|---------|
+| `INF-001` | 404 | Item not found |
+| `IMG-005` | 404 | No image found for this item |
+| `AUT-001` | 403 | You are not authorized to perform this operation |
+
+---
+
+### V15__menu_item_images.sql
+
+```sql
+ALTER TABLE item ADD COLUMN image_url VARCHAR(500);
+ALTER TABLE item ADD COLUMN thumbnail_url VARCHAR(500);
+```
