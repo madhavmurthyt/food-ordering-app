@@ -2296,7 +2296,7 @@
   },
   {
     "id": "f04-BE",
-    "col": "backlog",
+    "col": "review",
     "title": "f04-BE: Item Image Upload — Backend",
     "desc": "Image upload, storage abstraction (local/S3), thumbnail generation, serving endpoint, delete endpoint. Max 5 MB, JPEG/PNG/WebP.",
     "priority": "P1",
@@ -2309,31 +2309,31 @@
     "ac": [
       {
         "t": "POST /owner/menu-items/{id}/image multipart upload, max 5 MB, JPEG/PNG/WebP only",
-        "d": false
+        "d": true
       },
       {
         "t": "Backend generates thumbnail (200x200) + stores original; returns image URL",
-        "d": false
+        "d": true
       },
       {
         "t": "Image storage abstraction: local disk default, S3 adapter ready",
-        "d": false
+        "d": true
       },
       {
         "t": "GET /images/{id} public endpoint serves images with cache headers",
-        "d": false
+        "d": true
       },
       {
         "t": "DELETE /owner/menu-items/{id}/image removes image, reverts to placeholder",
-        "d": false
+        "d": true
       },
       {
         "t": "DB migration: add image_url and thumbnail_url columns to menu_items table",
-        "d": false
+        "d": true
       },
       {
         "t": "API_CONTRACT.md updated with new endpoints",
-        "d": false
+        "d": true
       }
     ]
   },
