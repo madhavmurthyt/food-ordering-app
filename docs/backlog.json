@@ -2448,7 +2448,7 @@
   },
   {
     "id": "f05-FE",
-    "col": "backlog",
+    "col": "review",
     "title": "f05-FE: Restaurant Hours — Frontend",
     "desc": "Owner hours editor (7-day grid), open/closed badge on restaurant cards, filter for open-only restaurants.",
     "priority": "P1",
@@ -2461,19 +2461,19 @@
     "ac": [
       {
         "t": "Owner portal: hours editor with 7-day grid, open/close time pickers, closed toggle",
-        "d": false
+        "d": true
       },
       {
         "t": "Restaurant card shows open/closed badge based on current time",
-        "d": false
+        "d": true
       },
       {
         "t": "Restaurant detail page shows full weekly schedule + current status",
-        "d": false
+        "d": true
       },
       {
         "t": "Browse page: filter toggle to show only currently-open restaurants",
-        "d": false
+        "d": true
       }
     ]
   },
