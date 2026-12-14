@@ -2339,7 +2339,7 @@
   },
   {
     "id": "f04-FE",
-    "col": "backlog",
+    "col": "review",
     "title": "f04-FE: Item Image Upload — Frontend",
     "desc": "Image upload widget in owner menu-item form with preview. Customer browse shows thumbnail with placeholder fallback.",
     "priority": "P1",
@@ -2352,19 +2352,19 @@
     "ac": [
       {
         "t": "Image upload widget in owner menu-item form with drag-drop and preview",
-        "d": false
+        "d": true
       },
       {
         "t": "Upload progress indicator and error handling (file size, type validation)",
-        "d": false
+        "d": true
       },
       {
         "t": "Customer browse page: item card shows thumbnail; placeholder when no image",
-        "d": false
+        "d": true
       },
       {
         "t": "Owner can delete image from menu-item form, reverts to placeholder",
-        "d": false
+        "d": true
       }
     ]
   },
