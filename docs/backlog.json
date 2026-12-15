@@ -2370,7 +2370,7 @@
   },
   {
     "id": "f04-QA",
-    "col": "backlog",
+    "col": "review",
     "title": "f04-QA: Item Image Upload — QA",
     "desc": "Playwright E2E tests for image upload, display, and deletion flows.",
     "priority": "P1",
@@ -2383,31 +2383,31 @@
     "ac": [
       {
         "t": "E2E: Owner uploads JPEG image for menu item — image appears in form preview",
-        "d": false
+        "d": true
       },
       {
         "t": "E2E: Upload rejected for file > 5 MB with clear error message",
-        "d": false
+        "d": true
       },
       {
         "t": "E2E: Upload rejected for non-image file (e.g. .txt) with clear error",
-        "d": false
+        "d": true
       },
       {
         "t": "E2E: Customer browse page shows thumbnail for item with image",
-        "d": false
+        "d": true
       },
       {
         "t": "E2E: Customer browse page shows placeholder for item without image",
-        "d": false
+        "d": true
       },
       {
         "t": "E2E: Owner deletes image — placeholder shown after deletion",
-        "d": false
+        "d": true
       },
       {
         "t": "All new tests pass alongside existing 55 tests with no regressions",
-        "d": false
+        "d": true
       }
     ]
   },
@@ -2479,7 +2479,7 @@
   },
   {
     "id": "f05-QA",
-    "col": "backlog",
+    "col": "review",
     "title": "f05-QA: Restaurant Hours — QA",
     "desc": "Playwright E2E tests for hours management, open/closed display, and order blocking.",
     "priority": "P1",
@@ -2492,27 +2492,27 @@
     "ac": [
       {
         "t": "E2E: Owner sets hours for all 7 days — schedule persists after reload",
-        "d": false
+        "d": true
       },
       {
         "t": "E2E: Owner marks a day as closed — that day shows no hours",
-        "d": false
+        "d": true
       },
       {
         "t": "E2E: Restaurant card displays open/closed badge correctly",
-        "d": false
+        "d": true
       },
       {
         "t": "E2E: Order placement blocked when restaurant is closed with clear message",
-        "d": false
+        "d": true
       },
       {
         "t": "E2E: Browse page open-only filter hides closed restaurants",
-        "d": false
+        "d": true
       },
       {
         "t": "All new tests pass alongside existing tests with no regressions",
-        "d": false
+        "d": true
       }
     ]
   }
