@@ -2538,11 +2538,11 @@
       },
       {
         "t": "Frontend: Admin RestaurantsTab has Hours button opening hours editor",
-        "d": false
+        "d": true
       },
       {
         "t": "Frontend: Admin MenuItemsPanel has image upload/delete functionality",
-        "d": false
+        "d": true
       },
       {
         "t": "Admin can set hours, upload images, and delete images end-to-end",
