@@ -2518,7 +2518,7 @@
   },
   {
     "id": "BUG-018",
-    "col": "progress",
+    "col": "done",
     "title": "BUG-018: Admin lacks access to Restaurant Hours + Image Upload",
     "desc": "Admin role should have access to all functionality. Currently hours and image endpoints are RESTAURANT_OWNER only, and admin UI has no hours editor or image upload. Fix backend RoleGuard + add to admin screens.",
     "priority": "P0",
@@ -2546,7 +2546,7 @@
       },
       {
         "t": "Admin can set hours, upload images, and delete images end-to-end",
-        "d": false
+        "d": true
       }
     ]
   }
