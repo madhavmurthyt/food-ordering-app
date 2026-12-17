@@ -1599,3 +1599,51 @@ ALTER TABLE item ADD COLUMN thumbnail_url VARCHAR(500);
 | `ATHR-001` | 401 | Customer is not Logged in |
 | `ONF-001` | 404 | Order not found |
 | `ONF-002` | 403 | You are not authorized to view this order |
+
+---
+
+## New Endpoints for M6 — Search by Cuisine (f06)
+
+### 43. Public — List All Cuisine Categories (f06-BE)
+
+**`GET /categories`** — Returns all cuisine categories, sorted alphabetically.
+
+**Auth:** None (public endpoint)
+
+**Response `200 OK`:**
+
+```json
+{
+  "categories": [
+    { "id": "category-uuid", "name": "Indian" },
+    { "id": "category-uuid", "name": "Italian" }
+  ]
+}
+```
+
+---
+
+### 44. Restaurant Listing — Cuisine Filter (f06-BE)
+
+**`GET /restaurant?cuisine={categoryUuid}`** — Existing restaurant listing now supports optional cuisine filtering.
+
+**Query Params:**
+
+| Param | Type | Required | Description |
+|-------|------|----------|-------------|
+| `cuisine` | string | No | Comma-separated category UUIDs to filter by. Returns restaurants that have at least one matching category. |
+
+When `cuisine` is omitted, returns all active restaurants sorted by rating (existing behavior). When provided, returns only matching restaurants.
+
+**Response `200 OK`:** Same structure as existing `GET /restaurant`.
+
+---
+
+### V16__seed_cuisines.sql
+
+```sql
+-- Seed 12 cuisine categories (skip if already exists)
+INSERT INTO category (uuid, category_name) SELECT uuid_generate_v4()::text, 'Indian'        WHERE NOT EXISTS (SELECT 1 FROM category WHERE LOWER(category_name)='indian');
+INSERT INTO category (uuid, category_name) SELECT uuid_generate_v4()::text, 'Chinese'       WHERE NOT EXISTS (SELECT 1 FROM category WHERE LOWER(category_name)='chinese');
+-- ... etc.
+```
