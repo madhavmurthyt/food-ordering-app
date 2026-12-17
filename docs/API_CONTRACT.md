@@ -1506,3 +1506,96 @@ Removes the image files and nulls the DB columns.
 ALTER TABLE item ADD COLUMN image_url VARCHAR(500);
 ALTER TABLE item ADD COLUMN thumbnail_url VARCHAR(500);
 ```
+
+---
+
+## New Endpoints for M6 — Customer Order History (f13)
+
+### 41. Customer — Order History (f13-BE)
+
+**`GET /customer/orders`** — Paginated list of past orders for the logged-in customer, newest first.
+
+**Auth:** Bearer token required (CUSTOMER or ADMIN)
+
+**Query Params:**
+
+| Param | Type | Default | Description |
+|-------|------|---------|-------------|
+| `page` | int | 0 | Page number (0-based) |
+| `size` | int | 10 | Page size (max 50) |
+
+**Response `200 OK`:**
+
+```json
+{
+  "orders": [
+    {
+      "id": "order-uuid",
+      "restaurant_name": "Pizza Place",
+      "items": [
+        { "item_name": "Margherita", "quantity": 2, "price": 350 }
+      ],
+      "total": 700.0,
+      "status": "DELIVERED",
+      "created_at": "2026-12-15T18:30:00"
+    }
+  ],
+  "page": 0,
+  "size": 10,
+  "total_items": 25,
+  "total_pages": 3
+}
+```
+
+**Error Responses:**
+
+| Code | Status | Message |
+|------|--------|---------|
+| `ATHR-001` | 401 | Customer is not Logged in |
+| `ATHR-002` | 401 | Customer is logged out. Log in again |
+| `ATHR-003` | 401 | Your session is expired. Log in again |
+
+---
+
+### 42. Customer — Order Detail (f13-BE)
+
+**`GET /customer/orders/{orderId}`** — Full detail for a specific order. Verifies the order belongs to the requesting customer.
+
+**Auth:** Bearer token required (CUSTOMER or ADMIN)
+
+**Path Params:**
+
+| Param | Type | Description |
+|-------|------|-------------|
+| `orderId` | string | Order UUID |
+
+**Response `200 OK`:**
+
+```json
+{
+  "id": "order-uuid",
+  "restaurant_name": "Pizza Place",
+  "items": [
+    { "item_name": "Margherita", "quantity": 2, "price": 350 }
+  ],
+  "total": 700.0,
+  "discount": 0.0,
+  "status": "DELIVERED",
+  "created_at": "2026-12-15T18:30:00",
+  "address": {
+    "flat_building_name": "123 Main St",
+    "locality": "Downtown",
+    "city": "Bangalore",
+    "pincode": "560001"
+  },
+  "payment": "Cash on Delivery"
+}
+```
+
+**Error Responses:**
+
+| Code | Status | Message |
+|------|--------|---------|
+| `ATHR-001` | 401 | Customer is not Logged in |
+| `ONF-001` | 404 | Order not found |
+| `ONF-002` | 403 | You are not authorized to view this order |
