@@ -2645,7 +2645,7 @@
   },
   {
     "id": "f06-BE",
-    "col": "backlog",
+    "col": "review",
     "title": "f06-BE: Search by Cuisine Type \u2014 Backend",
     "desc": "Cuisine filter on restaurant listing endpoint. Seed cuisine categories.",
     "priority": "P2",
@@ -2658,19 +2658,19 @@
     "ac": [
       {
         "t": "GET /restaurants?cuisine={slug} filters restaurants by cuisine type(s)",
-        "d": false
+        "d": true
       },
       {
         "t": "GET /categories returns all cuisine categories",
-        "d": false
+        "d": true
       },
       {
         "t": "Seed data: 10+ cuisine types (Indian, Chinese, Italian, Mexican, Thai, Japanese, American, etc.)",
-        "d": false
+        "d": true
       },
       {
         "t": "API_CONTRACT.md updated with filter param and categories endpoint",
-        "d": false
+        "d": true
       }
     ]
   },
