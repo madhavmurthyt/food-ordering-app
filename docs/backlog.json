@@ -2552,7 +2552,7 @@
   },
   {
     "id": "f13-BE",
-    "col": "backlog",
+    "col": "review",
     "title": "f13-BE: Customer Order History \u2014 Backend",
     "desc": "Paginated order history endpoint, order detail with items/totals/status/timestamp.",
     "priority": "P1",
@@ -2565,19 +2565,19 @@
     "ac": [
       {
         "t": "GET /customer/orders returns paginated order history (newest first)",
-        "d": false
+        "d": true
       },
       {
         "t": "Each order includes: restaurant name, items list, total, status, timestamp",
-        "d": false
+        "d": true
       },
       {
         "t": "GET /customer/orders/{id} returns full order detail with item breakdown",
-        "d": false
+        "d": true
       },
       {
         "t": "API_CONTRACT.md updated with new endpoints",
-        "d": false
+        "d": true
       }
     ]
   },
