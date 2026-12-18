@@ -1135,7 +1135,7 @@
   },
   {
     "id": "f06",
-    "col": "backlog",
+    "col": "done",
     "title": "Search by Cuisine Type",
     "desc": "Restaurants tagged with cuisine categories. Customers filter/browse by cuisine. Admin assigns categories.",
     "priority": "P2",
@@ -1147,27 +1147,27 @@
     "ac": [
       {
         "t": "DB: cuisine_categories table + restaurant_categories join table",
-        "d": false
+        "d": true
       },
       {
         "t": "Admin assigns 1+ categories to restaurant (depends on BUG-006 fix)",
-        "d": false
+        "d": true
       },
       {
         "t": "GET /restaurants?cuisine={slug} filters restaurants by one or more cuisine types",
-        "d": false
+        "d": true
       },
       {
         "t": "Seed data: 10+ cuisine types (Indian, Chinese, Italian, Mexican, Thai, Japanese, American, etc.)",
-        "d": false
+        "d": true
       },
       {
         "t": "Frontend: cuisine filter chips on browse page, multi-select",
-        "d": false
+        "d": true
       },
       {
         "t": "Frontend: restaurant card shows cuisine tag(s)",
-        "d": false
+        "d": true
       }
     ]
   },
@@ -1483,7 +1483,7 @@
   },
   {
     "id": "f13",
-    "col": "backlog",
+    "col": "done",
     "title": "Customer Order History",
     "desc": "Customers see past orders with status, items, and totals. Re-order button for repeat purchases.",
     "priority": "P1",
@@ -1495,23 +1495,23 @@
     "ac": [
       {
         "t": "GET /customer/orders returns paginated order history (newest first)",
-        "d": false
+        "d": true
       },
       {
         "t": "Each order shows: restaurant, items, total, status, timestamp",
-        "d": false
+        "d": true
       },
       {
         "t": "Frontend: My Orders page linked from user menu",
-        "d": false
+        "d": true
       },
       {
         "t": "Re-order button adds same items to cart (skip unavailable items with warning)",
-        "d": false
+        "d": true
       },
       {
         "t": "Order detail view with full item breakdown",
-        "d": false
+        "d": true
       }
     ]
   },
@@ -2552,7 +2552,7 @@
   },
   {
     "id": "f13-BE",
-    "col": "review",
+    "col": "done",
     "title": "f13-BE: Customer Order History \u2014 Backend",
     "desc": "Paginated order history endpoint, order detail with items/totals/status/timestamp.",
     "priority": "P1",
@@ -2583,7 +2583,7 @@
   },
   {
     "id": "f13-FE",
-    "col": "review",
+    "col": "done",
     "title": "f13-FE: Customer Order History \u2014 Frontend",
     "desc": "My Orders page with order list, detail view, and re-order button.",
     "priority": "P1",
@@ -2645,7 +2645,7 @@
   },
   {
     "id": "f06-BE",
-    "col": "review",
+    "col": "done",
     "title": "f06-BE: Search by Cuisine Type \u2014 Backend",
     "desc": "Cuisine filter on restaurant listing endpoint. Seed cuisine categories.",
     "priority": "P2",
@@ -2676,7 +2676,7 @@
   },
   {
     "id": "f06-FE",
-    "col": "review",
+    "col": "done",
     "title": "f06-FE: Search by Cuisine Type \u2014 Frontend",
     "desc": "Cuisine filter chips on browse page, restaurant card shows cuisine tags.",
     "priority": "P2",
