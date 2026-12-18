@@ -2583,7 +2583,7 @@
   },
   {
     "id": "f13-FE",
-    "col": "backlog",
+    "col": "review",
     "title": "f13-FE: Customer Order History \u2014 Frontend",
     "desc": "My Orders page with order list, detail view, and re-order button.",
     "priority": "P1",
@@ -2596,19 +2596,19 @@
     "ac": [
       {
         "t": "My Orders page linked from user menu/nav",
-        "d": false
+        "d": true
       },
       {
         "t": "Order list shows restaurant, total, status, date \u2014 newest first",
-        "d": false
+        "d": true
       },
       {
         "t": "Order detail view with full item breakdown",
-        "d": false
+        "d": true
       },
       {
         "t": "Re-order button adds same items to cart (skip unavailable with warning)",
-        "d": false
+        "d": true
       }
     ]
   },
