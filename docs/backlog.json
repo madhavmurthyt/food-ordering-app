@@ -2614,7 +2614,7 @@
   },
   {
     "id": "f13-QA",
-    "col": "backlog",
+    "col": "done",
     "title": "f13-QA: Customer Order History \u2014 QA",
     "desc": "Playwright E2E tests for order history, detail view, and re-order.",
     "priority": "P1",
@@ -2627,19 +2627,19 @@
     "ac": [
       {
         "t": "E2E: Customer sees past orders on My Orders page",
-        "d": false
+        "d": true
       },
       {
         "t": "E2E: Order detail shows items, total, status",
-        "d": false
+        "d": true
       },
       {
         "t": "E2E: Re-order button adds items to cart",
-        "d": false
+        "d": true
       },
       {
         "t": "All tests pass with no regressions",
-        "d": false
+        "d": true
       }
     ]
   },
@@ -2703,7 +2703,7 @@
   },
   {
     "id": "f06-QA",
-    "col": "backlog",
+    "col": "done",
     "title": "f06-QA: Search by Cuisine Type \u2014 QA",
     "desc": "Playwright E2E tests for cuisine filtering and tag display.",
     "priority": "P2",
@@ -2716,19 +2716,19 @@
     "ac": [
       {
         "t": "E2E: Cuisine chips appear on browse page",
-        "d": false
+        "d": true
       },
       {
         "t": "E2E: Selecting a cuisine filters restaurants correctly",
-        "d": false
+        "d": true
       },
       {
         "t": "E2E: Restaurant card displays cuisine tags",
-        "d": false
+        "d": true
       },
       {
         "t": "All tests pass with no regressions",
-        "d": false
+        "d": true
       }
     ]
   }
