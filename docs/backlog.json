@@ -2676,7 +2676,7 @@
   },
   {
     "id": "f06-FE",
-    "col": "backlog",
+    "col": "review",
     "title": "f06-FE: Search by Cuisine Type \u2014 Frontend",
     "desc": "Cuisine filter chips on browse page, restaurant card shows cuisine tags.",
     "priority": "P2",
@@ -2689,15 +2689,15 @@
     "ac": [
       {
         "t": "Browse page shows cuisine filter chips (multi-select)",
-        "d": false
+        "d": true
       },
       {
         "t": "Selecting cuisines filters restaurant list via API",
-        "d": false
+        "d": true
       },
       {
         "t": "Restaurant card shows cuisine tag(s)",
-        "d": false
+        "d": true
       }
     ]
   },
